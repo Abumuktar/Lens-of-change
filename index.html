@@ -7,282 +7,659 @@
   <meta name="description" content="Lens of Change is a scalable film & digital storytelling platform amplifying Northern Nigerian narratives for social impact." />
   <meta name="theme-color" content="#701a75" />
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5 CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
-
-  <!-- Tailwind CSS (CDN) - preflight disabled to avoid conflicts with Bootstrap) -->
-  <script>
-    window.tailwind = window.tailwind || {};
-    tailwind.config = {
-      darkMode: 'class',
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Outfit', 'system-ui', 'sans-serif'],
-            body: ['Inter', 'system-ui', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              50: '#fdf4ff',
-              100: '#fae8ff',
-              200: '#f5d0fe',
-              300: '#f0abfc',
-              400: '#e879f9',
-              500: '#d946ef',
-              600: '#c026d3',
-              700: '#a21caf',
-              800: '#86198f',
-              900: '#701a75'
-            }
-          },
-          boxShadow: {
-            glow: '0 0 0 0 rgba(217,70,239,0.0), 0 10px 40px rgba(217,70,239,0.25)'
-          }
-        }
-      }
-    };
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
 
-  <!-- Custom CSS (scoped) -->
   <style>
     :root {
       --brand: #d946ef;
-      --brand-dark: #701a75;
-      --ink: #0f172a;
-      --ink-2: #1e293b;
-      --muted: #64748b;
-      --bg: #0b1220;
-      --card: #0f172a;
-      --ring: rgba(217,70,239,0.4);
+      --brand-light: #e879f9;
+      --brand-dark: #a21caf;
+      --brand-deeper: #701a75;
+      --accent: #f0abfc;
+      --bg: #030712;
+      --bg-2: #0a0f1e;
+      --card: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.06);
+      --muted: #94a3b8;
+      --ring: rgba(217,70,239,0.5);
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; color: var(--ink); }
-
-    /* Hero background with subtle animated grain */
-    .hero {
-      position: relative; min-height: 92vh; display: grid; place-items: center;
-      background: radial-gradient(1200px 600px at 10% 10%, rgba(217,70,239,.1), transparent),
-                  radial-gradient(1000px 400px at 90% 20%, rgba(192,38,211,.09), transparent),
-                  linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
-      overflow: hidden;
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: #e2e8f0;
+      overflow-x: hidden;
     }
-    .hero::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16;
-      background-image: url('data:image/svg+xml;utf8,\
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">\
-        <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>\
-        <rect width="100%" height="100%" filter="url(%23n)" opacity="0.35"/>\
-      </svg>');
-      mix-blend-mode: soft-light;
-    }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Outfit', system-ui, sans-serif; }
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+    img { max-width: 100%; }
 
+    /* ===== Scroll Animations ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    /* ===== Navbar ===== */
+    .nav-main {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(3,7,18,0.6);
+      backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .nav-main.scrolled {
+      background: rgba(3,7,18,0.92);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 1.3rem; color: #fff;
+      text-decoration: none; display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      display: grid; place-items: center; font-size: 1rem;
+    }
+    .nav-links { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+    .nav-links a {
+      color: #94a3b8; text-decoration: none; padding: 8px 16px;
+      border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.06); }
+
+    /* ===== Buttons ===== */
     .btn-brand {
-      background: linear-gradient(135deg, var(--brand) 0%, #e879f9 100%);
-      color: #fff !important; border: 0; box-shadow: 0 10px 30px rgba(217,70,239,.35);
-      transition: transform .2s ease, box-shadow .2s ease;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff; border: 0; padding: 12px 28px; border-radius: 12px;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      box-shadow: 0 8px 32px rgba(217,70,239,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn-brand:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(217,70,239,.45); }
+    .btn-brand:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(217,70,239,0.45); color: #fff; }
+    .btn-brand:active { transform: translateY(0); }
 
-    .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 28px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff; }
 
-    .section-title { letter-spacing: .01em; }
-    .section-sub { color: var(--muted); max-width: 64ch; }
+    .btn-sm-brand {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff; border: 0; padding: 8px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; text-decoration: none;
+    }
+    .btn-sm-brand:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(217,70,239,0.3); color: #fff; }
 
-    /* Card tweaks */
-    .card-custom { background: #0f172a; border: 1px solid rgba(255,255,255,0.08); }
-    .card-custom:hover { border-color: rgba(217,70,239,.65); box-shadow: 0 10px 40px rgba(217,70,239,.08); }
+    .btn-sm-ghost {
+      background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 20px; border-radius: 10px; font-weight: 500; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .btn-sm-ghost:hover { background: rgba(255,255,255,0.06); color: #fff; border-color: rgba(255,255,255,0.2); }
 
-    /* Gallery filter */
-    .filter-btn.active { background-color: var(--brand); color: #fff; }
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      justify-content: center; overflow: hidden; padding: 120px 0 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 900px 700px at 20% 30%, rgba(217,70,239,0.15), transparent),
+        radial-gradient(ellipse 700px 500px at 80% 60%, rgba(162,28,175,0.1), transparent),
+        radial-gradient(ellipse 500px 400px at 50% 80%, rgba(112,26,117,0.08), transparent),
+        linear-gradient(180deg, #030712 0%, #0a0f1e 50%, #030712 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 70%);
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); z-index: 1;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .hero-orb-1 { width: 400px; height: 400px; background: rgba(217,70,239,0.12); top: 10%; left: 5%; }
+    .hero-orb-2 { width: 300px; height: 300px; background: rgba(162,28,175,0.1); bottom: 15%; right: 10%; animation-delay: -3s; }
+    .hero-orb-3 { width: 200px; height: 200px; background: rgba(240,171,252,0.08); top: 50%; left: 60%; animation-delay: -5s; }
 
-    /* Footer link hover */
-    .link-muted { color: #cbd5e1; text-decoration: none; }
-    .link-muted:hover { color: #fff; text-decoration: underline; }
-
-    /* Accessibility outline */
-    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
-
-    /* Simple keyframes */
-    @keyframes floaty { 0% { transform: translateY(0) } 50% { transform: translateY(-8px) } 100% { transform: translateY(0) } }
-    .floaty { animation: floaty 6s ease-in-out infinite; }
-
-    /* Small utility for clamped headings */
-    .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-    /* Override Bootstrap primary to fuchsia */
-    .text-primary { color: #d946ef !important; }
-    .bg-primary { background-color: #d946ef !important; }
-    .border-primary { border-color: #d946ef !important; }
-    .btn-outline-primary { color: #d946ef; border-color: #d946ef; }
-    .btn-outline-primary:hover { background-color: #d946ef; color: #fff; }
-
-    /* Team section */
-    .team-card img { transition: transform .3s ease; }
-    .team-card:hover img { transform: scale(1.05); }
-
-    /* Newsletter gradient */
-    .newsletter-section {
-      background: linear-gradient(135deg, rgba(217,70,239,.12) 0%, rgba(162,28,175,.08) 50%, rgba(112,26,117,.06) 100%);
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 15px) scale(0.95); }
     }
 
-    /* Blog card date */
-    .blog-date { color: #d946ef; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+    .hero-content { position: relative; z-index: 10; text-align: center; max-width: 900px; padding: 0 20px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(217,70,239,0.1); border: 1px solid rgba(217,70,239,0.25);
+      padding: 8px 20px; border-radius: 50px; font-size: 0.85rem;
+      color: var(--accent); font-weight: 500; margin-bottom: 32px;
+      animation: fadeInUp 0.8s ease both;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-    /* Toast position */
-    #toastArea { position: fixed; inset: auto 1rem 1rem auto; z-index: 1080; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.1; color: #fff;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s ease 0.15s both;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--brand-light), var(--brand), var(--brand-dark));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: #94a3b8; line-height: 1.7; max-width: 680px; margin: 0 auto 36px;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.45s both;
+    }
+    .hero-stats {
+      display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+      margin-top: 64px; animation: fadeInUp 0.8s ease 0.6s both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.5rem; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #fff 60%, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Sections ===== */
+    .section { padding: 100px 0; position: relative; }
+    .section-dark { background: var(--bg-2); }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--brand); font-weight: 600; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px;
+    }
+    .section-label .bar { width: 24px; height: 2px; background: var(--brand); border-radius: 2px; }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: #fff; line-height: 1.2;
+    }
+    .section-sub { color: var(--muted); font-size: 1.1rem; line-height: 1.7; max-width: 600px; }
+
+    /* ===== Cards ===== */
+    .card-modern {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 20px; overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-modern:hover {
+      transform: translateY(-6px);
+      border-color: rgba(217,70,239,0.3);
+      box-shadow: 0 20px 60px rgba(217,70,239,0.08);
+    }
+    .card-modern img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .card-modern .card-body { padding: 24px; }
+    .card-modern h5 { font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .card-modern p { color: #94a3b8; font-size: 0.92rem; line-height: 1.6; }
+
+    /* ===== Glass Card ===== */
+    .glass-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; padding: 32px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .glass-card:hover { border-color: rgba(217,70,239,0.25); transform: translateY(-4px); }
+
+    /* ===== Icon Box ===== */
+    .icon-box {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0;
+    }
+    .icon-box-brand { background: rgba(217,70,239,0.1); color: var(--brand); }
+    .icon-box-green { background: rgba(34,197,94,0.1); color: #22c55e; }
+    .icon-box-amber { background: rgba(245,158,11,0.1); color: #f59e0b; }
+    .icon-box-cyan { background: rgba(6,182,212,0.1); color: #06b6d4; }
+    .icon-box-rose { background: rgba(244,63,94,0.1); color: #f43f5e; }
+    .icon-box-violet { background: rgba(139,92,246,0.1); color: #8b5cf6; }
+
+    /* ===== Process Steps ===== */
+    .process-step { text-align: center; position: relative; }
+    .process-num {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      display: grid; place-items: center; margin: 0 auto 20px;
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.3rem; color: #fff;
+      box-shadow: 0 8px 30px rgba(217,70,239,0.3);
+    }
+    .process-connector {
+      position: absolute; top: 32px; left: calc(50% + 40px); right: calc(-50% + 40px);
+      height: 2px; background: linear-gradient(90deg, var(--brand), rgba(217,70,239,0.1));
+    }
+
+    /* ===== Timeline ===== */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(180deg, var(--brand), rgba(217,70,239,0.1));
+    }
+    .timeline-item { position: relative; padding-bottom: 32px; }
+    .timeline-dot {
+      position: absolute; left: -29px; top: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--brand); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 4px rgba(217,70,239,0.2);
+    }
+
+    /* ===== Counter ===== */
+    .counter-card {
+      text-align: center; padding: 40px 24px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .counter-card:hover { border-color: rgba(217,70,239,0.3); transform: translateY(-4px); }
+    .counter-card .icon { font-size: 2rem; color: var(--brand); margin-bottom: 16px; }
+    .counter-card .num {
+      font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 800; color: #fff;
+    }
+    .counter-card .label { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    /* ===== Testimonial ===== */
+    .testimonial-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px; padding: 40px; position: relative;
+    }
+    .testimonial-card .quote-icon {
+      position: absolute; top: 20px; left: 24px;
+      font-size: 3rem; color: rgba(217,70,239,0.15); font-family: serif; line-height: 1;
+    }
+    .testimonial-card blockquote {
+      font-size: 1.1rem; line-height: 1.8; color: #cbd5e1;
+      font-style: italic; margin: 0 0 24px; position: relative; z-index: 1;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .testimonial-author .name { font-weight: 600; color: #fff; }
+    .testimonial-author .role { font-size: 0.85rem; color: var(--muted); }
+
+    /* ===== Team ===== */
+    .team-card { text-align: center; }
+    .team-card .photo {
+      width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+      margin: 0 auto 20px; border: 3px solid rgba(217,70,239,0.2);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .team-card:hover .photo { border-color: var(--brand); transform: scale(1.05); }
+    .team-card .name { font-weight: 700; color: #fff; font-size: 1.1rem; }
+    .team-card .role { color: var(--brand); font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
+    .team-card .bio { color: var(--muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.6; }
+    .team-socials { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+    .team-socials a { color: #64748b; font-size: 1.1rem; transition: color 0.2s; text-decoration: none; }
+    .team-socials a:hover { color: var(--brand); }
+
+    /* ===== Events ===== */
+    .event-card {
+      display: flex; gap: 24px; align-items: flex-start;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; padding: 24px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .event-card:hover { border-color: rgba(217,70,239,0.3); transform: translateX(4px); }
+    .event-date-box {
+      text-align: center; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      border-radius: 14px; padding: 12px 16px; min-width: 72px;
+    }
+    .event-date-box .month { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.8); }
+    .event-date-box .day { font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1; }
+
+    /* ===== Blog ===== */
+    .blog-tag {
+      display: inline-block; color: var(--brand); font-weight: 600;
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* ===== Newsletter ===== */
+    .newsletter-wrap {
+      background: linear-gradient(135deg, rgba(217,70,239,0.08), rgba(162,28,175,0.05));
+      border: 1px solid rgba(217,70,239,0.12);
+      border-radius: 28px; padding: 60px 40px; text-align: center;
+    }
+
+    /* ===== CTA Donate ===== */
+    .donate-section {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--brand-deeper) 0%, var(--brand-dark) 50%, var(--brand) 100%);
+    }
+    .donate-section::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><filter id="n"><feTurbulence baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.08"/></svg>');
+      opacity: 0.5;
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      background: #020617; border-top: 1px solid rgba(255,255,255,0.04);
+      padding: 60px 0 30px;
+    }
+    .footer-logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.3rem; color: #fff; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: #64748b; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--brand); }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+      display: grid; place-items: center; color: #64748b;
+      font-size: 1.1rem; transition: all 0.2s; text-decoration: none;
+    }
+    .footer-social a:hover { background: rgba(217,70,239,0.1); border-color: rgba(217,70,239,0.3); color: var(--brand); }
+
+    /* ===== Filter Buttons ===== */
+    .filter-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      color: #94a3b8; padding: 8px 20px; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff; border-color: transparent;
+    }
+
+    /* ===== Accordion ===== */
+    .faq-item {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; margin-bottom: 12px; overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .faq-item:hover { border-color: rgba(217,70,239,0.2); }
+    .faq-item .accordion-button {
+      background: transparent; color: #e2e8f0; font-weight: 600;
+      padding: 20px 24px; box-shadow: none;
+    }
+    .faq-item .accordion-button::after { filter: invert(1); }
+    .faq-item .accordion-button:not(.collapsed) { color: var(--brand); }
+    .faq-item .accordion-body { color: #94a3b8; padding: 0 24px 20px; line-height: 1.7; }
+
+    /* ===== Misc ===== */
+    .gradient-border {
+      background: linear-gradient(135deg, rgba(217,70,239,0.3), rgba(255,255,255,0.05));
+      padding: 1px; border-radius: 20px;
+    }
+    .gradient-border-inner { background: var(--bg); border-radius: 19px; }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--brand-light), var(--brand));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .floating { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .spinning { animation: spin 20s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    #toastArea { position: fixed; bottom: 1rem; right: 1rem; z-index: 1080; }
+
+    /* ===== Responsive ===== */
+    .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    @media (max-width: 991px) {
+      .nav-toggle { display: block; }
+      .nav-menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(3,7,18,0.98); backdrop-filter: blur(16px);
+        padding: 20px; border-top: 1px solid rgba(255,255,255,0.04);
+      }
+      .nav-menu.open { display: block; }
+      .nav-links { flex-direction: column; }
+      .nav-actions { margin-top: 16px; display: flex; gap: 12px; }
+      .hero-stats { gap: 24px; }
+      .process-connector { display: none; }
+      .event-card { flex-direction: column; }
+    }
+    @media (max-width: 575px) {
+      .section { padding: 60px 0; }
+      .hero { padding: 100px 0 60px; }
+      .newsletter-wrap { padding: 40px 20px; }
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100">
+<body>
+
   <!-- =================== NAVBAR =================== -->
-  <nav class="navbar navbar-dark navbar-expand-lg sticky-top" style="background: rgba(2,6,23,.8); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.06)">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="Lens of Change home">
-        <i class="bi bi-camera-reels-fill fs-4 text-primary"></i>
-        <span class="fw-semibold" style="letter-spacing:.3px">Lens of Change</span>
+  <nav class="nav-main" id="navbar">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a class="nav-logo" href="#home">
+        <span class="logo-icon"><i class="bi bi-camera-reels-fill"></i></span>
+        Lens of Change
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
-          <li class="nav-item"><a class="nav-link" href="#gallery">Stories</a></li>
-          <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
-          <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
-          <li class="nav-item"><a class="nav-link" href="#blog">News</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#blog">News</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="d-none d-lg-flex ms-3 gap-2">
-          <a href="#apply" class="btn btn-sm btn-brand px-3">Apply</a>
-          <a href="#donate" class="btn btn-sm btn-outline-light px-3 border-opacity-25">Donate</a>
+        <div class="nav-actions d-none d-lg-flex ms-3 gap-2">
+          <a href="#apply" class="btn-sm-brand">Apply Now</a>
+          <a href="#donate" class="btn-sm-ghost">Donate</a>
         </div>
       </div>
     </div>
   </nav>
 
   <!-- =================== HERO =================== -->
-  <header id="home" class="hero text-center text-slate-100">
-    <div class="container position-relative z-10">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-10">
-          <div class="p-4 p-md-5 rounded-4 glass border border-opacity-10">
-            <div class="mb-4">
-              <span class="badge rounded-pill bg-primary bg-opacity-20 text-primary border border-primary border-opacity-25 px-3 py-2">Film • Storytelling • Social Impact</span>
-            </div>
-            <h1 class="display-5 fw-bold lh-tight font-display">
-              Amplifying Northern Narratives through <span class="text-primary">Film</span> & <span class="text-primary">Digital Storytelling</span>
-            </h1>
-            <p class="lead text-slate-300 mt-3 mx-auto" style="max-width: 70ch">
-              We train emerging filmmakers, fund short impact films, and take stories to communities that need them most. Built to scale across states and online.
-            </p>
-            <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
-              <a href="#programs" class="btn btn-brand btn-lg px-4">Explore Programs</a>
-              <a href="#trailer" class="btn btn-outline-light btn-lg px-4 border-opacity-25" data-bs-toggle="modal" data-bs-target="#videoModal">
-                <i class="bi bi-play-fill me-1"></i> Watch Trailer
-              </a>
-            </div>
-            <div class="d-flex flex-wrap justify-content-center gap-4 mt-5">
-              <div class="text-center">
-                <div class="fs-2 fw-bold" data-counter="250">0</div>
-                <div class="text-slate-400 small">Creatives Trained</div>
+  <header id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <!-- Decorative rings -->
+    <div class="position-absolute floating" style="top:8%;right:12%;z-index:2;opacity:0.3" aria-hidden="true">
+      <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+        <circle cx="80" cy="80" r="60" stroke="rgba(217,70,239,0.4)" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="40" stroke="rgba(217,70,239,0.25)" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="20" stroke="rgba(217,70,239,0.15)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="position-absolute spinning" style="bottom:15%;left:8%;z-index:2;opacity:0.2" aria-hidden="true">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <rect x="20" y="20" width="80" height="80" rx="20" stroke="rgba(217,70,239,0.3)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Northern Nigeria's Film & Impact Storytelling Platform
+      </div>
+      <h1>
+        Amplifying <span class="gradient-text">Northern Voices</span> Through the Power of <span class="gradient-text">Film</span>
+      </h1>
+      <p class="lead">
+        We train emerging filmmakers, fund short impact films, and bring stories to communities that need them most. Built to scale across states, rooted in Nigerian culture.
+      </p>
+      <div class="hero-actions">
+        <a href="#programs" class="btn-brand"><i class="bi bi-play-circle"></i> Explore Programs</a>
+        <a href="#trailer" class="btn-ghost" data-bs-toggle="modal" data-bs-target="#videoModal"><i class="bi bi-film"></i> Watch Trailer</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-counter="250">0</div>
+          <div class="label">Creatives Trained</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-counter="32">0</div>
+          <div class="label">Films Produced</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-counter="54000">0</div>
+          <div class="label">Audience Reached</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-counter="6">0</div>
+          <div class="label">States Covered</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== ABOUT =================== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-6 reveal-left">
+          <div class="gradient-border">
+            <div class="gradient-border-inner">
+              <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
+                <img src="./assets/1.png" alt="Community cinema screening" class="w-100 h-100" style="object-fit:cover" />
               </div>
-              <div class="text-center">
-                <div class="fs-2 fw-bold" data-counter="32">0</div>
-                <div class="text-slate-400 small">Films Produced</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 reveal-right">
+          <div class="section-label"><span class="bar"></span> Who We Are</div>
+          <h2 class="section-title mb-3">Telling Nigeria's Untold <span class="text-gradient">Stories</span></h2>
+          <p class="section-sub">
+            Lens of Change is a social impact platform that equips Northern Nigerian creatives with skills and resources to tell authentic stories. We combine training, production grants, and community screenings to strengthen the regional film ecosystem while preserving cultural heritage.
+          </p>
+          <div class="row g-3 mt-4">
+            <div class="col-6">
+              <div class="glass-card reveal stagger-1">
+                <div class="icon-box icon-box-brand mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h6 class="fw-bold text-white">Train</h6>
+                <p class="small mb-0" style="color:var(--muted)">Bootcamps, masterclasses, and train-the-trainer for scale.</p>
               </div>
-              <div class="text-center">
-                <div class="fs-2 fw-bold" data-counter="54000">0</div>
-                <div class="text-slate-400 small">Audience Reached</div>
+            </div>
+            <div class="col-6">
+              <div class="glass-card reveal stagger-2">
+                <div class="icon-box icon-box-green mb-3"><i class="bi bi-camera-reels-fill"></i></div>
+                <h6 class="fw-bold text-white">Produce</h6>
+                <p class="small mb-0" style="color:var(--muted)">Micro-grants and mentorship for short films & docs.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="glass-card reveal stagger-3">
+                <div class="icon-box icon-box-amber mb-3"><i class="bi bi-broadcast-pin"></i></div>
+                <h6 class="fw-bold text-white">Screen</h6>
+                <p class="small mb-0" style="color:var(--muted)">Mobile cinema caravan for schools and rural areas.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="glass-card reveal stagger-4">
+                <div class="icon-box icon-box-cyan mb-3"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+                <h6 class="fw-bold text-white">Archive</h6>
+                <p class="small mb-0" style="color:var(--muted)">Digital platform with multilingual subtitles.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- floating decorative shapes -->
-    <div class="position-absolute top-0 start-50 translate-middle-x floaty" aria-hidden="true">
-      <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="110" cy="110" r="80" stroke="rgba(217,70,239,.35)" stroke-width="2" />
-        <circle cx="110" cy="110" r="60" stroke="rgba(217,70,239,.25)" stroke-width="2" />
-        <circle cx="110" cy="110" r="40" stroke="rgba(217,70,239,.2)" stroke-width="2" />
-      </svg>
-    </div>
-  </header>
-
-  <!-- =================== ABOUT =================== -->
-  <section id="about" class="py-5 py-md-6">
+  <!-- =================== HOW IT WORKS =================== -->
+  <section class="section section-dark">
     <div class="container">
-      <div class="row align-items-center g-4 g-lg-5">
-        <div class="col-12 col-lg-6 order-lg-2">
-          <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg">
-            <img src="./assets/1.png" alt="Community cinema screening under open sky" class="w-100 h-100 object-fit-cover" />
+      <div class="text-center mb-5">
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> How It Works</div>
+        <h2 class="section-title reveal">From Idea to <span class="text-gradient">Impact</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">Our end-to-end pipeline takes storytellers from training through production to community screenings.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-lg-3 reveal stagger-1">
+          <div class="process-step">
+            <div class="process-num">1</div>
+            <div class="process-connector d-none d-lg-block"></div>
+            <h5 class="fw-bold text-white">Apply</h5>
+            <p class="small" style="color:var(--muted)">Submit your application through our open call. We prioritize women, rural youth, and first-time directors.</p>
           </div>
         </div>
-        <div class="col-12 col-lg-6">
-          <h2 class="section-title h1 fw-bold font-display">About <span class="text-primary">Lens of Change</span></h2>
-          <p class="section-sub mt-3">
-            Lens of Change is a social impact platform that equips Northern Nigerian creatives with skills and resources to tell authentic stories. We combine training, production grants, and community screenings to strengthen the regional film ecosystem while preserving cultural heritage.
-          </p>
-          <div class="row g-3 mt-4">
-            <div class="col-12 col-md-6">
-              <div class="card card-custom rounded-4 p-3 h-100">
-                <div class="d-flex gap-3 align-items-start">
-                  <div class="p-2 rounded-3 bg-primary bg-opacity-10 text-primary"><i class="bi bi-magic fs-4"></i></div>
-                  <div>
-                    <h5 class="mb-1">Train</h5>
-                    <p class="text-slate-300 small mb-0">Bootcamps, masterclasses, and a train-the-trainer model for scale.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="card card-custom rounded-4 p-3 h-100">
-                <div class="d-flex gap-3 align-items-start">
-                  <div class="p-2 rounded-3 bg-success bg-opacity-10 text-success"><i class="bi bi-camera-reels fs-4"></i></div>
-                  <div>
-                    <h5 class="mb-1">Produce</h5>
-                    <p class="text-slate-300 small mb-0">Micro-grants and mentorship to create short films & documentaries.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="card card-custom rounded-4 p-3 h-100">
-                <div class="d-flex gap-3 align-items-start">
-                  <div class="p-2 rounded-3 bg-warning bg-opacity-10 text-warning"><i class="bi bi-broadcast-pin fs-4"></i></div>
-                  <div>
-                    <h5 class="mb-1">Screen</h5>
-                    <p class="text-slate-300 small mb-0">Mobile cinema caravan bringing stories to schools and rural communities.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="card card-custom rounded-4 p-3 h-100">
-                <div class="d-flex gap-3 align-items-start">
-                  <div class="p-2 rounded-3 bg-info bg-opacity-10 text-info"><i class="bi bi-cloud-arrow-up fs-4"></i></div>
-                  <div>
-                    <h5 class="mb-1">Archive</h5>
-                    <p class="text-slate-300 small mb-0">Digital platform with multilingual subtitles to reach global audiences.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="col-6 col-lg-3 reveal stagger-2">
+          <div class="process-step">
+            <div class="process-num">2</div>
+            <div class="process-connector d-none d-lg-block"></div>
+            <h5 class="fw-bold text-white">Learn</h5>
+            <p class="small" style="color:var(--muted)">Join a 4-week hybrid bootcamp covering script, cinematography, editing, and sound with mentors.</p>
           </div>
-          <div class="d-flex gap-3 mt-4">
-            <a href="#gallery" class="btn btn-outline-light border-opacity-25 px-4">View Stories</a>
-            <a href="#contact" class="btn btn-brand px-4">Partner with Us</a>
+        </div>
+        <div class="col-6 col-lg-3 reveal stagger-3">
+          <div class="process-step">
+            <div class="process-num">3</div>
+            <div class="process-connector d-none d-lg-block"></div>
+            <h5 class="fw-bold text-white">Create</h5>
+            <p class="small" style="color:var(--muted)">Receive a micro-grant up to &#8358;1,000,000 and produce your short film with production mentorship.</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal stagger-4">
+          <div class="process-step">
+            <div class="process-num">4</div>
+            <h5 class="fw-bold text-white">Impact</h5>
+            <p class="small" style="color:var(--muted)">Your film screens across communities, sparking dialogue and driving social change.</p>
           </div>
         </div>
       </div>
@@ -290,58 +667,65 @@
   </section>
 
   <!-- =================== PROGRAMS =================== -->
-  <section id="programs" class="py-5 py-md-6 border-top border-opacity-10">
+  <section id="programs" class="section">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="h1 fw-bold font-display section-title">Programs that Scale</h2>
-        <p class="section-sub mx-auto mt-2">Built for replication across states and continuous cohort growth.</p>
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> Our Programs</div>
+        <h2 class="section-title reveal">Programs Built to <span class="text-gradient">Scale</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">Designed for replication across states and continuous cohort growth.</p>
       </div>
       <div class="row g-4">
-        <!-- Program 1 -->
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?film,workshop" alt="Hands-on film workshop" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold">Storytelling Bootcamps</h5>
-              <p class="text-slate-300 small">Script, cinematography, editing, and sound—with industry mentors and project-based learning.</p>
-              <ul class="small text-slate-300 mb-3">
+        <div class="col-12 col-md-6 col-lg-4 reveal stagger-1">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?film,workshop,africa" alt="Film workshop" />
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="icon-box icon-box-brand" style="width:36px;height:36px;border-radius:10px;font-size:1rem"><i class="bi bi-mortarboard-fill"></i></span>
+                <h5 class="mb-0">Storytelling Bootcamps</h5>
+              </div>
+              <p>Script, cinematography, editing, and sound with industry mentors and project-based learning.</p>
+              <ul class="small mb-3" style="color:var(--muted)">
                 <li>4-week hybrid format</li>
                 <li>Train-the-trainer replication</li>
                 <li>Scholarships for women & rural youth</li>
               </ul>
-              <a href="#apply" class="btn btn-outline-light border-opacity-25 btn-sm">Apply</a>
+              <a href="#apply" class="btn-sm-brand">Apply</a>
             </div>
           </div>
         </div>
-        <!-- Program 2 -->
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?camera,cinematography" alt="Camera close-up" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold">Production Micro‑Grants</h5>
-              <p class="text-slate-300 small">Seed grants plus production mentorship to create short films on social themes.</p>
-              <ul class="small text-slate-300 mb-3">
-                <li>Up to ₦1,000,000 per project</li>
+        <div class="col-12 col-md-6 col-lg-4 reveal stagger-2">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?camera,cinematography" alt="Camera close-up" />
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="icon-box icon-box-green" style="width:36px;height:36px;border-radius:10px;font-size:1rem"><i class="bi bi-cash-stack"></i></span>
+                <h5 class="mb-0">Production Micro-Grants</h5>
+              </div>
+              <p>Seed grants plus production mentorship to create short films on social themes.</p>
+              <ul class="small mb-3" style="color:var(--muted)">
+                <li>Up to &#8358;1,000,000 per project</li>
                 <li>Ethical storytelling standards</li>
                 <li>Distribution & festival support</li>
               </ul>
-              <a href="#apply" class="btn btn-outline-light border-opacity-25 btn-sm">Submit Pitch</a>
+              <a href="#apply" class="btn-sm-brand">Submit Pitch</a>
             </div>
           </div>
         </div>
-        <!-- Program 3 -->
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?outdoor,screening" alt="Outdoor community screening" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold">Community Film Caravan</h5>
-              <p class="text-slate-300 small">A mobile cinema touring schools and rural towns, with post‑screening dialogues.</p>
-              <ul class="small text-slate-300 mb-3">
-                <li>Solar‑powered projection</li>
+        <div class="col-12 col-md-6 col-lg-4 reveal stagger-3">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?outdoor,cinema,africa" alt="Outdoor screening" />
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="icon-box icon-box-amber" style="width:36px;height:36px;border-radius:10px;font-size:1rem"><i class="bi bi-truck"></i></span>
+                <h5 class="mb-0">Community Film Caravan</h5>
+              </div>
+              <p>A mobile cinema touring schools and rural towns, with post-screening dialogues.</p>
+              <ul class="small mb-3" style="color:var(--muted)">
+                <li>Solar-powered projection</li>
                 <li>Hausa/English subtitles</li>
                 <li>Impact discussion toolkits</li>
               </ul>
-              <a href="#contact" class="btn btn-outline-light border-opacity-25 btn-sm">Host the Caravan</a>
+              <a href="#contact" class="btn-sm-brand">Host the Caravan</a>
             </div>
           </div>
         </div>
@@ -349,171 +733,197 @@
     </div>
   </section>
 
-  <!-- =================== GALLERY / STORIES =================== -->
-  <section id="gallery" class="py-5 py-md-6">
+  <!-- =================== FEATURED STORIES =================== -->
+  <section id="stories" class="section section-dark">
     <div class="container">
       <div class="text-center mb-4">
-        <h2 class="h1 fw-bold font-display section-title">Featured Stories</h2>
-        <p class="section-sub mx-auto">A living gallery of short films and documentaries from emerging Northern voices.</p>
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> Our Films</div>
+        <h2 class="section-title reveal">Featured <span class="text-gradient">Stories</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">A living gallery of short films and documentaries from emerging Northern voices.</p>
       </div>
 
-      <!-- Filter Buttons -->
-      <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
-        <button class="btn btn-sm btn-outline-light border-opacity-25 filter-btn active" data-filter="all">All</button>
-        <button class="btn btn-sm btn-outline-light border-opacity-25 filter-btn" data-filter="women">Women</button>
-        <button class="btn btn-sm btn-outline-light border-opacity-25 filter-btn" data-filter="youth">Youth</button>
-        <button class="btn btn-sm btn-outline-light border-opacity-25 filter-btn" data-filter="climate">Climate</button>
-        <button class="btn btn-sm btn-outline-light border-opacity-25 filter-btn" data-filter="heritage">Heritage</button>
+      <div class="d-flex flex-wrap gap-2 justify-content-center mb-4 reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="women">Women</button>
+        <button class="filter-btn" data-filter="youth">Youth</button>
+        <button class="filter-btn" data-filter="climate">Climate</button>
+        <button class="filter-btn" data-filter="heritage">Heritage</button>
       </div>
 
-      <!-- Grid -->
       <div class="row g-4" id="storyGrid">
-        <!-- Card 1 -->
-        <div class="col-12 col-md-6 col-lg-4 story-item" data-cat="women">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?hausa,woman,portrait" alt="Portrait of a Northern woman storyteller" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">Threads of Tomorrow</h5>
-              <p class="text-slate-300 small">Young women reviving textile crafts while charting new careers in design.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Threads of Tomorrow" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
+        <div class="col-12 col-md-6 col-lg-4 story-item reveal stagger-1" data-cat="women">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?hausa,woman,portrait" alt="Northern woman storyteller" />
+            <div class="card-body">
+              <h5>Threads of Tomorrow</h5>
+              <p>Young women reviving textile crafts while charting new careers in design.</p>
+              <div class="d-flex gap-2">
+                <button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Threads of Tomorrow" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
+                <a href="#" class="btn-sm-ghost">Synopsis</a>
               </div>
             </div>
           </div>
         </div>
-        <!-- Card 2 -->
-        <div class="col-12 col-md-6 col-lg-4 story-item" data-cat="youth">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?youth,film,africa" alt="Young filmmakers on set" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">The First Take</h5>
-              <p class="text-slate-300 small">A cohort’s first short films—stories of courage, friendship, and identity.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="The First Take" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
+        <div class="col-12 col-md-6 col-lg-4 story-item reveal stagger-2" data-cat="youth">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?youth,film,africa" alt="Young filmmakers on set" />
+            <div class="card-body">
+              <h5>The First Take</h5>
+              <p>A cohort's first short films -- stories of courage, friendship, and identity.</p>
+              <div class="d-flex gap-2">
+                <button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="The First Take" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">Watch</button>
+                <a href="#" class="btn-sm-ghost">Synopsis</a>
               </div>
             </div>
           </div>
         </div>
-        <!-- Card 3 -->
-        <div class="col-12 col-md-6 col-lg-4 story-item" data-cat="climate">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?sahel,desert,trees" alt="Sahel landscape with resilient trees" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">Rain Will Come</h5>
-              <p class="text-slate-300 small">Communities adapt to climate stress with indigenous knowledge and grit.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Rain Will Come" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
+        <div class="col-12 col-md-6 col-lg-4 story-item reveal stagger-3" data-cat="climate">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?sahel,desert,trees" alt="Sahel landscape" />
+            <div class="card-body">
+              <h5>Rain Will Come</h5>
+              <p>Communities adapt to climate stress with indigenous knowledge and resilience.</p>
+              <div class="d-flex gap-2">
+                <button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Rain Will Come" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
+                <a href="#" class="btn-sm-ghost">Synopsis</a>
               </div>
             </div>
           </div>
         </div>
-        <!-- Card 4 -->
-        <div class="col-12 col-md-6 col-lg-4 story-item" data-cat="heritage">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?nigeria,festival" alt="Cultural festival" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">Echoes of Home</h5>
-              <p class="text-slate-300 small">Elders and youth co-create a living archive of songs and stories.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Echoes of Home" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
+        <div class="col-12 col-md-6 col-lg-4 story-item reveal stagger-1" data-cat="heritage">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?nigeria,festival,culture" alt="Cultural festival" />
+            <div class="card-body">
+              <h5>Echoes of Home</h5>
+              <p>Elders and youth co-create a living archive of songs and stories.</p>
+              <div class="d-flex gap-2">
+                <button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Echoes of Home" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
+                <a href="#" class="btn-sm-ghost">Synopsis</a>
               </div>
             </div>
           </div>
         </div>
-        <!-- Card 5 -->
-        <div class="col-12 col-md-6 col-lg-4 story-item" data-cat="women">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?leather,artisan,nigeria" alt="Leather artisan at work" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">Stitch by Stitch</h5>
-              <p class="text-slate-300 small">Mothers and daughters turning crafts into new possibilities.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Stitch by Stitch" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
+        <div class="col-12 col-md-6 col-lg-4 story-item reveal stagger-2" data-cat="women">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?leather,artisan,nigeria" alt="Leather artisan" />
+            <div class="card-body">
+              <h5>Stitch by Stitch</h5>
+              <p>Mothers and daughters turning crafts into new possibilities.</p>
+              <div class="d-flex gap-2">
+                <button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="Stitch by Stitch" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">Watch</button>
+                <a href="#" class="btn-sm-ghost">Synopsis</a>
               </div>
             </div>
           </div>
         </div>
-        <!-- Card 6 -->
-        <div class="col-12 col-md-6 col-lg-4 story-item" data-cat="climate">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?river,community,africa" alt="Community by a river" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">River, Remember</h5>
-              <p class="text-slate-300 small">Water, memory, and migration along the river that shaped a town.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="River, Remember" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
+        <div class="col-12 col-md-6 col-lg-4 story-item reveal stagger-3" data-cat="climate">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?river,community,africa" alt="Community by a river" />
+            <div class="card-body">
+              <h5>River, Remember</h5>
+              <p>Water, memory, and migration along the river that shaped a town.</p>
+              <div class="d-flex gap-2">
+                <button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="River, Remember" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
+                <a href="#" class="btn-sm-ghost">Synopsis</a>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Load more (frontend demo) -->
-      <div class="text-center mt-4">
-        <button id="loadMore" class="btn btn-outline-light border-opacity-25">Load More</button>
+      <div class="text-center mt-4 reveal">
+        <button id="loadMore" class="btn-ghost">Load More Stories</button>
       </div>
     </div>
   </section>
 
-  <!-- =================== IMPACT / TIMELINE =================== -->
-  <section id="impact" class="py-5 py-md-6 border-top border-opacity-10">
+  <!-- =================== IMPACT =================== -->
+  <section id="impact" class="section">
     <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-12 col-lg-6">
-          <h2 class="h1 fw-bold font-display">Impact & Growth Timeline</h2>
-          <p class="section-sub mt-2">We measure learning outcomes, film quality, community engagement, and policy influence.</p>
-          <ul class="list-unstyled mt-4">
-            <li class="d-flex gap-3 align-items-start mb-3">
-              <span class="badge bg-primary bg-opacity-20 text-primary border border-primary border-opacity-25">Year 1</span>
-              <span class="text-slate-300">Pilot in Katsina & Kaduna • Train 100 creatives • 10 films • 20,000+ audience</span>
-            </li>
-            <li class="d-flex gap-3 align-items-start mb-3">
-              <span class="badge bg-primary bg-opacity-20 text-primary border border-primary border-opacity-25">Year 2</span>
-              <span class="text-slate-300">Replicate to Sokoto & Kano • 15 films • Festival launch • Digital archive</span>
-            </li>
-            <li class="d-flex gap-3 align-items-start mb-3">
-              <span class="badge bg-primary bg-opacity-20 text-primary border border-primary border-opacity-25">Year 3</span>
-              <span class="text-slate-300">Northwest-wide trainers network • 20 films • 50,000+ audience</span>
-            </li>
-          </ul>
-          <div class="mt-4">
-            <a href="#contact" class="btn btn-brand px-4">Discuss Partnerships</a>
+      <div class="row g-5 align-items-center">
+        <div class="col-12 col-lg-5 reveal-left">
+          <div class="section-label"><span class="bar"></span> Our Impact</div>
+          <h2 class="section-title mb-3">Impact & Growth <span class="text-gradient">Timeline</span></h2>
+          <p class="section-sub">We measure learning outcomes, film quality, community engagement, and policy influence.</p>
+          <div class="timeline mt-4">
+            <div class="timeline-item reveal stagger-1">
+              <div class="timeline-dot"></div>
+              <h6 class="fw-bold text-white">Year 1 &mdash; Foundation</h6>
+              <p class="small" style="color:var(--muted)">Pilot in Katsina & Kaduna. Train 100 creatives. 10 films. 20,000+ audience.</p>
+            </div>
+            <div class="timeline-item reveal stagger-2">
+              <div class="timeline-dot"></div>
+              <h6 class="fw-bold text-white">Year 2 &mdash; Expansion</h6>
+              <p class="small" style="color:var(--muted)">Replicate to Sokoto & Kano. 15 films. Festival launch. Digital archive goes live.</p>
+            </div>
+            <div class="timeline-item reveal stagger-3">
+              <div class="timeline-dot"></div>
+              <h6 class="fw-bold text-white">Year 3 &mdash; Scale</h6>
+              <p class="small" style="color:var(--muted)">Northwest-wide trainers network. 20 films. 50,000+ audience. Policy dialogues begin.</p>
+            </div>
+            <div class="timeline-item reveal stagger-4">
+              <div class="timeline-dot"></div>
+              <h6 class="fw-bold text-white">Year 4 &mdash; National</h6>
+              <p class="small mb-0" style="color:var(--muted)">Expand to Northeast. International co-productions. 100,000+ total audience.</p>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-lg-6">
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="card card-custom rounded-4 p-4 text-center h-100">
-                <i class="bi bi-people fs-2 text-primary"></i>
-                <div class="mt-2 fw-bold fs-4" data-counter="100">0</div>
-                <div class="small text-slate-300">Annual Fellows</div>
+        <div class="col-12 col-lg-7 reveal-right">
+          <div class="row g-4">
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-1">
+                <div class="icon"><i class="bi bi-people-fill"></i></div>
+                <div class="num" data-counter="250">0</div>
+                <div class="label">Fellows Trained</div>
               </div>
             </div>
-            <div class="col-6">
-              <div class="card card-custom rounded-4 p-4 text-center h-100">
-                <i class="bi bi-film fs-2 text-primary"></i>
-                <div class="mt-2 fw-bold fs-4" data-counter="10">0</div>
-                <div class="small text-slate-300">Films / Year</div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-2">
+                <div class="icon"><i class="bi bi-film"></i></div>
+                <div class="num" data-counter="32">0</div>
+                <div class="label">Films Produced</div>
               </div>
             </div>
-            <div class="col-6">
-              <div class="card card-custom rounded-4 p-4 text-center h-100">
-                <i class="bi bi-broadcast fs-2 text-primary"></i>
-                <div class="mt-2 fw-bold fs-4" data-counter="120">0</div>
-                <div class="small text-slate-300">Screenings</div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-3">
+                <div class="icon"><i class="bi bi-broadcast"></i></div>
+                <div class="num" data-counter="120">0</div>
+                <div class="label">Screenings</div>
               </div>
             </div>
-            <div class="col-6">
-              <div class="card card-custom rounded-4 p-4 text-center h-100">
-                <i class="bi bi-globe2 fs-2 text-primary"></i>
-                <div class="mt-2 fw-bold fs-4" data-counter="3">0</div>
-                <div class="small text-slate-300">Languages</div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-4">
+                <div class="icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div class="num" data-counter="6">0</div>
+                <div class="label">States</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-1">
+                <div class="icon"><i class="bi bi-trophy-fill"></i></div>
+                <div class="num" data-counter="15">0</div>
+                <div class="label">Awards Won</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-2">
+                <div class="icon"><i class="bi bi-translate"></i></div>
+                <div class="num" data-counter="5">0</div>
+                <div class="label">Languages</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-3">
+                <div class="icon"><i class="bi bi-building"></i></div>
+                <div class="num" data-counter="18">0</div>
+                <div class="label">Partner Orgs</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="counter-card reveal stagger-4">
+                <div class="icon"><i class="bi bi-heart-fill"></i></div>
+                <div class="num" data-counter="54">0</div>
+                <div class="label">Communities</div>
               </div>
             </div>
           </div>
@@ -523,22 +933,28 @@
   </section>
 
   <!-- =================== TESTIMONIALS =================== -->
-  <section class="py-5 py-md-6">
+  <section class="section section-dark">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="h1 fw-bold font-display">What People Say</h2>
-        <p class="section-sub mx-auto">Voices from fellows, mentors, and community partners.</p>
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> Testimonials</div>
+        <h2 class="section-title reveal">What People <span class="text-gradient">Say</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">Voices from fellows, mentors, and community partners.</p>
       </div>
-
-      <div id="testi" class="carousel slide" data-bs-ride="carousel">
+      <div id="testi" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
         <div class="carousel-inner">
           <div class="carousel-item active">
             <div class="row justify-content-center">
               <div class="col-12 col-lg-8">
-                <div class="card card-custom rounded-4 p-4 p-md-5 text-center">
-                  <img src="https://source.unsplash.com/120x120/?portrait,african" alt="Fellow portrait" class="rounded-circle mx-auto mb-3" width="80" height="80" />
-                  <p class="lead text-slate-300">“The program transformed my approach to storytelling. Our film screened in three towns and sparked real conversations.”</p>
-                  <div class="fw-semibold">Aisha, Fellow</div>
+                <div class="testimonial-card reveal-scale">
+                  <div class="quote-icon">&ldquo;</div>
+                  <blockquote>The program transformed my approach to storytelling. Our film screened in three towns and sparked real conversations about women's education. I went from having an idea to premiering a film in four months.</blockquote>
+                  <div class="testimonial-author">
+                    <img src="https://source.unsplash.com/100x100/?portrait,african,woman" alt="Aisha" />
+                    <div>
+                      <div class="name">Aisha Garba</div>
+                      <div class="role">Fellow, Cohort 2 &mdash; Katsina</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -546,10 +962,16 @@
           <div class="carousel-item">
             <div class="row justify-content-center">
               <div class="col-12 col-lg-8">
-                <div class="card card-custom rounded-4 p-4 p-md-5 text-center">
-                  <img src="https://source.unsplash.com/120x120/?mentor,portrait" alt="Mentor portrait" class="rounded-circle mx-auto mb-3" width="80" height="80" />
-                  <p class="lead text-slate-300">“A thoughtful ecosystem model—training, funding, and community screenings all in one pipeline.”</p>
-                  <div class="fw-semibold">Ibrahim, Mentor</div>
+                <div class="testimonial-card">
+                  <div class="quote-icon">&ldquo;</div>
+                  <blockquote>A thoughtful ecosystem model -- training, funding, and community screenings all in one pipeline. This is exactly what Northern Nigeria's creative economy needs to grow.</blockquote>
+                  <div class="testimonial-author">
+                    <img src="https://source.unsplash.com/100x100/?portrait,african,man" alt="Ibrahim" />
+                    <div>
+                      <div class="name">Ibrahim Suleiman</div>
+                      <div class="role">Mentor & Filmmaker &mdash; Kano</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -557,10 +979,33 @@
           <div class="carousel-item">
             <div class="row justify-content-center">
               <div class="col-12 col-lg-8">
-                <div class="card card-custom rounded-4 p-4 p-md-5 text-center">
-                  <img src="https://source.unsplash.com/120x120/?community,portrait" alt="Community partner portrait" class="rounded-circle mx-auto mb-3" width="80" height="80" />
-                  <p class="lead text-slate-300">“The caravan brought films to our school. Students saw themselves on screen—powerful and inspiring.”</p>
-                  <div class="fw-semibold">Maryam, Teacher</div>
+                <div class="testimonial-card">
+                  <div class="quote-icon">&ldquo;</div>
+                  <blockquote>The caravan brought films to our school. Students saw themselves on screen for the first time -- powerful and deeply inspiring. It changed how they think about their own stories.</blockquote>
+                  <div class="testimonial-author">
+                    <img src="https://source.unsplash.com/100x100/?portrait,teacher" alt="Maryam" />
+                    <div>
+                      <div class="name">Maryam Abdullahi</div>
+                      <div class="role">Teacher &mdash; Daura, Katsina</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-12 col-lg-8">
+                <div class="testimonial-card">
+                  <div class="quote-icon">&ldquo;</div>
+                  <blockquote>As a funder, what impressed me most is the scalability. The train-the-trainer model means every cohort multiplies impact. We're proud to support this vision for Northern Nigeria.</blockquote>
+                  <div class="testimonial-author">
+                    <img src="https://source.unsplash.com/100x100/?portrait,professional" alt="Amina" />
+                    <div>
+                      <div class="name">Amina Yusuf</div>
+                      <div class="role">Program Officer &mdash; Ford Foundation</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -568,76 +1013,129 @@
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#testi" data-bs-slide="prev" aria-label="Previous">
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#testi" data-bs-slide="next" aria-label="Next">
           <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
         </button>
       </div>
     </div>
   </section>
 
   <!-- =================== TEAM =================== -->
-  <section id="team" class="py-5 py-md-6 border-top border-opacity-10">
+  <section id="team" class="section">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="h1 fw-bold font-display">Meet the <span class="text-primary">Team</span></h2>
-        <p class="section-sub mx-auto">The creatives, strategists, and community builders behind Lens of Change.</p>
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> Our Team</div>
+        <h2 class="section-title reveal">The People Behind <span class="text-gradient">the Lens</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">Creatives, strategists, and community builders driving social change through film.</p>
       </div>
-      <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden text-center team-card">
-            <img src="https://source.unsplash.com/400x400/?portrait,man,nigerian" alt="Founder portrait" class="w-100" style="aspect-ratio:1;object-fit:cover" />
-            <div class="p-4">
-              <h5 class="fw-semibold mb-0">Yusuf Abdullahi</h5>
-              <p class="text-primary small mb-2">Founder & Director</p>
-              <p class="text-slate-300 small mb-3">Filmmaker and media strategist with 10+ years in community-led storytelling.</p>
-              <div class="d-flex gap-2 justify-content-center">
-                <a class="link-muted" href="#"><i class="bi bi-twitter-x"></i></a>
-                <a class="link-muted" href="#"><i class="bi bi-linkedin"></i></a>
-              </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-4 col-lg-3 reveal stagger-1">
+          <div class="team-card glass-card">
+            <img class="photo" src="https://source.unsplash.com/300x300/?portrait,nigerian,man" alt="Yusuf Abdullahi" />
+            <div class="name">Yusuf Abdullahi</div>
+            <div class="role">Founder & Director</div>
+            <div class="bio">Filmmaker and media strategist with 10+ years in community-led storytelling.</div>
+            <div class="team-socials">
+              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             </div>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden text-center team-card">
-            <img src="https://source.unsplash.com/400x400/?portrait,woman,african" alt="Program Lead portrait" class="w-100" style="aspect-ratio:1;object-fit:cover" />
-            <div class="p-4">
-              <h5 class="fw-semibold mb-0">Fatima Bello</h5>
-              <p class="text-primary small mb-2">Program Lead</p>
-              <p class="text-slate-300 small mb-3">Education specialist driving bootcamp curriculum and community outreach.</p>
-              <div class="d-flex gap-2 justify-content-center">
-                <a class="link-muted" href="#"><i class="bi bi-twitter-x"></i></a>
-                <a class="link-muted" href="#"><i class="bi bi-linkedin"></i></a>
-              </div>
+        <div class="col-6 col-md-4 col-lg-3 reveal stagger-2">
+          <div class="team-card glass-card">
+            <img class="photo" src="https://source.unsplash.com/300x300/?portrait,african,woman,professional" alt="Fatima Bello" />
+            <div class="name">Fatima Bello</div>
+            <div class="role">Program Lead</div>
+            <div class="bio">Education specialist driving bootcamp curriculum and community outreach.</div>
+            <div class="team-socials">
+              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             </div>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden text-center team-card">
-            <img src="https://source.unsplash.com/400x400/?portrait,man,creative" alt="Creative Director portrait" class="w-100" style="aspect-ratio:1;object-fit:cover" />
-            <div class="p-4">
-              <h5 class="fw-semibold mb-0">Hassan Musa</h5>
-              <p class="text-primary small mb-2">Creative Director</p>
-              <p class="text-slate-300 small mb-3">Award-winning cinematographer mentoring the next generation of visual storytellers.</p>
-              <div class="d-flex gap-2 justify-content-center">
-                <a class="link-muted" href="#"><i class="bi bi-twitter-x"></i></a>
-                <a class="link-muted" href="#"><i class="bi bi-linkedin"></i></a>
-              </div>
+        <div class="col-6 col-md-4 col-lg-3 reveal stagger-3">
+          <div class="team-card glass-card">
+            <img class="photo" src="https://source.unsplash.com/300x300/?portrait,man,creative,filmmaker" alt="Hassan Musa" />
+            <div class="name">Hassan Musa</div>
+            <div class="role">Creative Director</div>
+            <div class="bio">Award-winning cinematographer mentoring the next generation of visual storytellers.</div>
+            <div class="team-socials">
+              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             </div>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden text-center team-card">
-            <img src="https://source.unsplash.com/400x400/?portrait,woman,professional" alt="Partnerships Lead portrait" class="w-100" style="aspect-ratio:1;object-fit:cover" />
-            <div class="p-4">
-              <h5 class="fw-semibold mb-0">Zainab Aliyu</h5>
-              <p class="text-primary small mb-2">Partnerships Lead</p>
-              <p class="text-slate-300 small mb-3">Connecting funders, cultural boards, and NGOs to amplify regional impact.</p>
-              <div class="d-flex gap-2 justify-content-center">
-                <a class="link-muted" href="#"><i class="bi bi-twitter-x"></i></a>
-                <a class="link-muted" href="#"><i class="bi bi-linkedin"></i></a>
+        <div class="col-6 col-md-4 col-lg-3 reveal stagger-4">
+          <div class="team-card glass-card">
+            <img class="photo" src="https://source.unsplash.com/300x300/?portrait,woman,nigerian,professional" alt="Zainab Aliyu" />
+            <div class="name">Zainab Aliyu</div>
+            <div class="role">Partnerships Lead</div>
+            <div class="bio">Connecting funders, cultural boards, and NGOs to amplify regional impact.</div>
+            <div class="team-socials">
+              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== UPCOMING EVENTS =================== -->
+  <section id="events" class="section section-dark">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-12 col-lg-5 reveal-left">
+          <div class="section-label"><span class="bar"></span> Upcoming Events</div>
+          <h2 class="section-title mb-3">What's <span class="text-gradient">Coming Up</span></h2>
+          <p class="section-sub">Join us at screenings, workshops, and festivals across Northern Nigeria.</p>
+          <a href="#contact" class="btn-brand mt-4">Host an Event</a>
+        </div>
+        <div class="col-12 col-lg-7">
+          <div class="d-flex flex-column gap-3">
+            <div class="event-card reveal stagger-1">
+              <div class="event-date-box">
+                <div class="month">Jan</div>
+                <div class="day">15</div>
+              </div>
+              <div>
+                <h5 class="fw-bold text-white mb-1">Cohort 4 Bootcamp Kickoff</h5>
+                <p class="small mb-1" style="color:var(--muted)"><i class="bi bi-geo-alt me-1"></i> Kano Innovation Hub, Kano State</p>
+                <p class="small mb-0" style="color:var(--muted)">The 4th cohort begins their journey. 40 fellows, 8 mentors, and a community of support.</p>
+              </div>
+            </div>
+            <div class="event-card reveal stagger-2">
+              <div class="event-date-box">
+                <div class="month">Feb</div>
+                <div class="day">22</div>
+              </div>
+              <div>
+                <h5 class="fw-bold text-white mb-1">Community Caravan &mdash; Sokoto Tour</h5>
+                <p class="small mb-1" style="color:var(--muted)"><i class="bi bi-geo-alt me-1"></i> Schools & Community Centers, Sokoto State</p>
+                <p class="small mb-0" style="color:var(--muted)">Solar-powered screenings across 12 rural communities with post-film dialogues.</p>
+              </div>
+            </div>
+            <div class="event-card reveal stagger-3">
+              <div class="event-date-box">
+                <div class="month">Mar</div>
+                <div class="day">08</div>
+              </div>
+              <div>
+                <h5 class="fw-bold text-white mb-1">International Women's Day Film Night</h5>
+                <p class="small mb-1" style="color:var(--muted)"><i class="bi bi-geo-alt me-1"></i> Arewa House, Kaduna</p>
+                <p class="small mb-0" style="color:var(--muted)">A special screening of women-directed films with panel discussion on gender in media.</p>
+              </div>
+            </div>
+            <div class="event-card reveal stagger-4">
+              <div class="event-date-box">
+                <div class="month">Apr</div>
+                <div class="day">19</div>
+              </div>
+              <div>
+                <h5 class="fw-bold text-white mb-1">Northern Voices Film Festival 2027</h5>
+                <p class="small mb-1" style="color:var(--muted)"><i class="bi bi-geo-alt me-1"></i> Katsina Cultural Center</p>
+                <p class="small mb-0" style="color:var(--muted)">Our annual festival celebrating the best short films and documentaries from fellows.</p>
               </div>
             </div>
           </div>
@@ -647,43 +1145,44 @@
   </section>
 
   <!-- =================== BLOG / NEWS =================== -->
-  <section id="blog" class="py-5 py-md-6">
+  <section id="blog" class="section">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="h1 fw-bold font-display">Latest <span class="text-primary">News</span></h2>
-        <p class="section-sub mx-auto">Updates from the field, festival highlights, and behind-the-scenes stories.</p>
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> Latest News</div>
+        <h2 class="section-title reveal">From the <span class="text-gradient">Field</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">Updates, festival highlights, and behind-the-scenes stories.</p>
       </div>
       <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x500/?film,festival,africa" alt="Film festival stage" class="w-100" style="aspect-ratio:16/10;object-fit:cover" />
-            <div class="p-4">
-              <div class="blog-date mb-2">Dec 10, 2026</div>
-              <h5 class="fw-semibold clamp-2">Lens of Change Fellows Sweep Regional Film Awards</h5>
-              <p class="text-slate-300 small">Three fellows from our second cohort won top prizes at the Northwest Film Festival, marking a milestone for emerging Northern voices.</p>
-              <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Read More</a>
+        <div class="col-12 col-md-6 col-lg-4 reveal stagger-1">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?film,festival" alt="Film festival" />
+            <div class="card-body">
+              <div class="blog-tag mb-2">Dec 10, 2026</div>
+              <h5>Fellows Sweep Regional Film Awards</h5>
+              <p>Three fellows from our second cohort won top prizes at the Northwest Film Festival, marking a milestone for emerging Northern voices.</p>
+              <a href="#" class="btn-sm-ghost">Read More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x500/?workshop,students,africa" alt="Workshop in session" class="w-100" style="aspect-ratio:16/10;object-fit:cover" />
-            <div class="p-4">
-              <div class="blog-date mb-2">Nov 22, 2026</div>
-              <h5 class="fw-semibold clamp-2">Cohort 3 Applications Now Open</h5>
-              <p class="text-slate-300 small">We're accepting applications for the 2027 Storytelling Bootcamp. Scholarships available for women and rural youth across all six states.</p>
-              <a href="#apply" class="btn btn-sm btn-outline-light border-opacity-25">Apply Now</a>
+        <div class="col-12 col-md-6 col-lg-4 reveal stagger-2">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?workshop,students" alt="Workshop" />
+            <div class="card-body">
+              <div class="blog-tag mb-2">Nov 22, 2026</div>
+              <h5>Cohort 4 Applications Now Open</h5>
+              <p>We're accepting applications for the 2027 Storytelling Bootcamp. Scholarships available for women and rural youth across all six states.</p>
+              <a href="#apply" class="btn-sm-ghost">Apply Now <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x500/?solar,panel,africa" alt="Solar cinema setup" class="w-100" style="aspect-ratio:16/10;object-fit:cover" />
-            <div class="p-4">
-              <div class="blog-date mb-2">Oct 5, 2026</div>
-              <h5 class="fw-semibold clamp-2">Mobile Caravan Reaches 30 New Communities</h5>
-              <p class="text-slate-300 small">Our solar-powered cinema caravan completed its longest tour yet, bringing films and post-screening dialogues to 30 rural communities.</p>
-              <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Read More</a>
+        <div class="col-12 col-md-6 col-lg-4 reveal stagger-3">
+          <div class="card-modern h-100">
+            <img src="https://source.unsplash.com/800x500/?solar,panel,africa" alt="Solar cinema" />
+            <div class="card-body">
+              <div class="blog-tag mb-2">Oct 5, 2026</div>
+              <h5>Caravan Reaches 30 New Communities</h5>
+              <p>Our solar-powered cinema caravan completed its longest tour yet, bringing films and dialogues to 30 rural communities in Sokoto.</p>
+              <a href="#" class="btn-sm-ghost">Read More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -691,97 +1190,110 @@
     </div>
   </section>
 
-  <!-- =================== NEWSLETTER CTA =================== -->
-  <section class="py-5 py-md-6 newsletter-section">
+  <!-- =================== NEWSLETTER =================== -->
+  <section class="section section-dark">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-8 text-center">
-          <h2 class="h1 fw-bold font-display">Stay in the <span class="text-primary">Loop</span></h2>
-          <p class="section-sub mx-auto mt-2">Get updates on new films, open calls, screenings near you, and ways to support.</p>
-          <form id="newsletterForm" class="d-flex flex-column flex-sm-row gap-3 justify-content-center mt-4" style="max-width:520px;margin:0 auto">
-            <input type="email" class="form-control bg-transparent text-slate-100 border-secondary flex-grow-1" placeholder="Your email address" required />
-            <button class="btn btn-brand px-4 flex-shrink-0" type="submit">Subscribe</button>
-          </form>
-          <p class="small text-slate-400 mt-3">No spam. Unsubscribe anytime. We send 1–2 updates a month.</p>
-        </div>
+      <div class="newsletter-wrap reveal-scale">
+        <h2 class="section-title text-center mb-3">Stay in the <span class="text-gradient">Loop</span></h2>
+        <p class="section-sub mx-auto text-center">Get updates on new films, open calls, screenings near you, and ways to support our mission.</p>
+        <form id="newsletterForm" class="d-flex flex-column flex-sm-row gap-3 justify-content-center mt-4" style="max-width:520px;margin:0 auto">
+          <input type="email" class="form-control bg-transparent text-white border-secondary" placeholder="Your email address" required style="border-radius:12px;padding:12px 20px" />
+          <button class="btn-brand flex-shrink-0" type="submit">Subscribe</button>
+        </form>
+        <p class="small text-center mt-3" style="color:var(--muted)">No spam. Unsubscribe anytime. We send 1-2 updates a month.</p>
       </div>
     </div>
   </section>
 
   <!-- =================== PARTNERS =================== -->
-  <section class="py-5 py-md-6 border-top border-opacity-10">
+  <section class="section">
     <div class="container">
-      <div class="text-center mb-4">
-        <h2 class="h1 fw-bold font-display">Partners & Supporters</h2>
-        <p class="section-sub mx-auto">We collaborate with hubs, NGOs, cultural boards, and funders.</p>
+      <div class="text-center mb-5">
+        <div class="section-label justify-content-center reveal"><span class="bar"></span> Partners</div>
+        <h2 class="section-title reveal">Partners & <span class="text-gradient">Supporters</span></h2>
+        <p class="section-sub mx-auto mt-3 reveal">We collaborate with hubs, NGOs, cultural boards, and funders.</p>
       </div>
-      <div class="row g-3 align-items-center justify-content-center text-center">
-        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+1" alt="Partner 1" class="opacity-75" /></div>
-        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+2" alt="Partner 2" class="opacity-75" /></div>
-        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+3" alt="Partner 3" class="opacity-75" /></div>
-        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+4" alt="Partner 4" class="opacity-75" /></div>
+      <div class="row g-3 align-items-center justify-content-center text-center reveal">
+        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+1" alt="Partner 1" style="opacity:0.6" /></div>
+        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+2" alt="Partner 2" style="opacity:0.6" /></div>
+        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+3" alt="Partner 3" style="opacity:0.6" /></div>
+        <div class="col-6 col-md-3"><img src="https://dummyimage.com/220x60/1f2937/fff&text=Partner+4" alt="Partner 4" style="opacity:0.6" /></div>
       </div>
     </div>
   </section>
 
   <!-- =================== FAQ =================== -->
-  <section class="py-5 py-md-6" id="faq">
+  <section id="faq" class="section section-dark">
     <div class="container">
       <div class="row g-5">
-        <div class="col-12 col-lg-5">
-          <h2 class="h1 fw-bold font-display">Frequently Asked Questions</h2>
+        <div class="col-12 col-lg-5 reveal-left">
+          <div class="section-label"><span class="bar"></span> FAQ</div>
+          <h2 class="section-title mb-3">Frequently Asked <span class="text-gradient">Questions</span></h2>
           <p class="section-sub">Everything you need to know about eligibility, programs, and support.</p>
+          <a href="#contact" class="btn-brand mt-4">Still have questions?</a>
         </div>
-        <div class="col-12 col-lg-7">
+        <div class="col-12 col-lg-7 reveal-right">
           <div class="accordion" id="faqAcc">
-            <div class="accordion-item bg-transparent text-slate-100 border border-opacity-10 rounded-3 overflow-hidden">
-              <h2 class="accordion-header" id="f1">
-                <button class="accordion-button collapsed bg-transparent text-slate-100" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="false" aria-controls="c1">Who can apply?</button>
-              </h2>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1">Who can apply?</button></h2>
               <div id="c1" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
-                <div class="accordion-body text-slate-300">Emerging filmmakers and storytellers based in Northern Nigeria. We prioritize women, rural youth, and first-time directors.</div>
+                <div class="accordion-body">Emerging filmmakers and storytellers based in Northern Nigeria. We prioritize women, rural youth, and first-time directors.</div>
               </div>
             </div>
-            <div class="accordion-item bg-transparent text-slate-100 border border-opacity-10 rounded-3 overflow-hidden mt-3">
-              <h2 class="accordion-header" id="f2">
-                <button class="accordion-button collapsed bg-transparent text-slate-100" type="button" data-bs-toggle="collapse" data-bs-target="#c2" aria-expanded="false" aria-controls="c2">Do you fund equipment?</button>
-              </h2>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">Do you fund equipment?</button></h2>
               <div id="c2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
-                <div class="accordion-body text-slate-300">Micro‑grants primarily support production costs and mentorship. We also facilitate equipment access via partner pools.</div>
+                <div class="accordion-body">Micro-grants primarily support production costs and mentorship. We also facilitate equipment access via partner pools.</div>
               </div>
             </div>
-            <div class="accordion-item bg-transparent text-slate-100 border border-opacity-10 rounded-3 overflow-hidden mt-3">
-              <h2 class="accordion-header" id="f3">
-                <button class="accordion-button collapsed bg-transparent text-slate-100" type="button" data-bs-toggle="collapse" data-bs-target="#c3" aria-expanded="false" aria-controls="c3">Where are screenings held?</button>
-              </h2>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3">Where are screenings held?</button></h2>
               <div id="c3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
-                <div class="accordion-body text-slate-300">In schools, community centers, and open-air venues through our mobile caravan setup with subtitles and discussion guides.</div>
+                <div class="accordion-body">In schools, community centers, and open-air venues through our mobile caravan setup with Hausa/English subtitles and discussion guides.</div>
               </div>
             </div>
-            <div class="accordion-item bg-transparent text-slate-100 border border-opacity-10 rounded-3 overflow-hidden mt-3">
-              <h2 class="accordion-header" id="f4">
-                <button class="accordion-button collapsed bg-transparent text-slate-100" type="button" data-bs-toggle="collapse" data-bs-target="#c4" aria-expanded="false" aria-controls="c4">Is there a fee to participate?</button>
-              </h2>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c4">Is there a fee to participate?</button></h2>
               <div id="c4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
-                <div class="accordion-body text-slate-300">No. Programs are scholarship‑backed with selection via open calls and community referrals.</div>
+                <div class="accordion-body">No. Programs are scholarship-backed with selection via open calls and community referrals.</div>
               </div>
             </div>
-            <div class="accordion-item bg-transparent text-slate-100 border border-opacity-10 rounded-3 overflow-hidden mt-3">
-              <h2 class="accordion-header" id="f5">
-                <button class="accordion-button collapsed bg-transparent text-slate-100" type="button" data-bs-toggle="collapse" data-bs-target="#c5" aria-expanded="false" aria-controls="c5">How do I submit a film for the festival?</button>
-              </h2>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c5">How do I submit a film for the festival?</button></h2>
               <div id="c5" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
-                <div class="accordion-body text-slate-300">Festival submissions open annually in Q1. You can submit short films (under 30 minutes) and documentaries through our online portal. Fellows receive priority consideration.</div>
+                <div class="accordion-body">Festival submissions open annually in Q1. You can submit short films (under 30 minutes) and documentaries through our online portal. Fellows receive priority consideration.</div>
               </div>
             </div>
-            <div class="accordion-item bg-transparent text-slate-100 border border-opacity-10 rounded-3 overflow-hidden mt-3">
-              <h2 class="accordion-header" id="f6">
-                <button class="accordion-button collapsed bg-transparent text-slate-100" type="button" data-bs-toggle="collapse" data-bs-target="#c6" aria-expanded="false" aria-controls="c6">Can organizations partner with Lens of Change?</button>
-              </h2>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c6">Can organizations partner with Lens of Change?</button></h2>
               <div id="c6" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
-                <div class="accordion-body text-slate-300">Absolutely. We partner with NGOs, schools, cultural boards, corporate sponsors, and international funders. Reach out through our contact form to discuss collaboration opportunities.</div>
+                <div class="accordion-body">Absolutely. We partner with NGOs, schools, cultural boards, corporate sponsors, and international funders. Reach out through our contact form to discuss collaboration.</div>
               </div>
             </div>
+            <div class="faq-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c7">What languages are films produced in?</button></h2>
+              <div id="c7" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Most films are in Hausa with English subtitles. We also support Fulfulde, Kanuri, and other regional languages to ensure authentic storytelling.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== DONATE CTA =================== -->
+  <section id="donate" class="donate-section section">
+    <div class="container position-relative" style="z-index:2">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 text-center">
+          <h2 class="section-title text-white mb-3 reveal">Support the Next Generation of Nigerian <span style="color:#fae8ff">Storytellers</span></h2>
+          <p class="reveal" style="color:rgba(255,255,255,0.8);font-size:1.1rem;line-height:1.7;max-width:600px;margin:0 auto">
+            Your contribution funds training, production grants, mobile screenings, and the digital archive. Every donation amplifies a Northern voice.
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap mt-4 reveal">
+            <a href="#contact" class="btn-brand" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);box-shadow:none"><i class="bi bi-heart-fill"></i> Donate Now</a>
+            <a href="#contact" class="btn-ghost" style="border-color:rgba(255,255,255,0.3)"><i class="bi bi-people-fill"></i> Become a Partner</a>
           </div>
         </div>
       </div>
@@ -789,92 +1301,158 @@
   </section>
 
   <!-- =================== CONTACT =================== -->
-  <section id="contact" class="py-5 py-md-6 border-top border-opacity-10">
+  <section id="contact" class="section">
     <div class="container">
       <div class="row g-5 align-items-start">
-        <div class="col-12 col-lg-6">
-          <h2 class="h1 fw-bold font-display">Contact & Partnerships</h2>
-          <p class="section-sub">We’d love to collaborate with funders, hubs, schools, and cultural boards across the region.</p>
-          <div class="d-flex flex-column gap-2 mt-3">
-            <div><i class="bi bi-envelope me-2 text-primary"></i> hello@lensofchange.org</div>
-            <div><i class="bi bi-geo-alt me-2 text-primary"></i> Katsina • Kano • Kaduna (Nigeria)</div>
-            <div><i class="bi bi-clock me-2 text-primary"></i> Mon–Fri, 9:00–17:00 (WAT)</div>
+        <div class="col-12 col-lg-6 reveal-left">
+          <div class="section-label"><span class="bar"></span> Contact</div>
+          <h2 class="section-title mb-3">Let's Build <span class="text-gradient">Together</span></h2>
+          <p class="section-sub">We'd love to collaborate with funders, hubs, schools, and cultural boards across the region.</p>
+          <div class="d-flex flex-column gap-3 mt-4">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box icon-box-brand"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <div class="small" style="color:var(--muted)">Email</div>
+                <a href="mailto:abubakarmuktar482@gmail.com" class="text-white text-decoration-none fw-semibold">abubakarmuktar482@gmail.com</a>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box icon-box-green"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <div class="small" style="color:var(--muted)">Phone</div>
+                <a href="tel:+2349138266715" class="text-white text-decoration-none fw-semibold">+234 913 826 6715</a>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box icon-box-amber"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <div class="small" style="color:var(--muted)">Location</div>
+                <div class="fw-semibold text-white">Katsina &bull; Kano &bull; Kaduna, Nigeria</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box icon-box-cyan"><i class="bi bi-clock-fill"></i></div>
+              <div>
+                <div class="small" style="color:var(--muted)">Working Hours</div>
+                <div class="fw-semibold text-white">Mon &ndash; Fri, 9:00 &ndash; 17:00 (WAT)</div>
+              </div>
+            </div>
           </div>
           <div class="mt-4">
-            <h6 class="text-slate-300">Follow</h6>
-            <div class="d-flex gap-3">
-              <a class="link-muted" href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-              <a class="link-muted" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a class="link-muted" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <h6 class="text-white mb-3">Follow Us</h6>
+            <div class="footer-social">
+              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
             </div>
           </div>
         </div>
-        <div class="col-12 col-lg-6">
-          <form id="contactForm" class="card card-custom rounded-4 p-4 p-md-5">
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <label class="form-label">First name</label>
-                <input type="text" class="form-control bg-transparent text-slate-100 border-secondary" name="firstName" required />
+        <div class="col-12 col-lg-6 reveal-right">
+          <div class="glass-card" style="padding:36px">
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label small fw-semibold">First name</label>
+                  <input type="text" class="form-control bg-transparent text-white border-secondary" style="border-radius:12px;padding:12px 16px" name="firstName" required />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label small fw-semibold">Last name</label>
+                  <input type="text" class="form-control bg-transparent text-white border-secondary" style="border-radius:12px;padding:12px 16px" name="lastName" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Email</label>
+                  <input type="email" class="form-control bg-transparent text-white border-secondary" style="border-radius:12px;padding:12px 16px" name="email" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Subject</label>
+                  <select class="form-select bg-transparent text-white border-secondary" style="border-radius:12px;padding:12px 16px" name="subject">
+                    <option value="general" style="background:#0f172a">General Inquiry</option>
+                    <option value="partnership" style="background:#0f172a">Partnership</option>
+                    <option value="apply" style="background:#0f172a">Apply for Program</option>
+                    <option value="donate" style="background:#0f172a">Donation</option>
+                    <option value="media" style="background:#0f172a">Media / Press</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Message</label>
+                  <textarea class="form-control bg-transparent text-white border-secondary" style="border-radius:12px;padding:12px 16px" name="message" rows="4" required></textarea>
+                </div>
+                <div class="col-12 d-flex align-items-center gap-2">
+                  <input class="form-check-input" type="checkbox" id="consent" required />
+                  <label for="consent" class="small" style="color:var(--muted)">I agree to be contacted about programs and opportunities.</label>
+                </div>
+                <div class="col-12">
+                  <button class="btn-brand w-100 justify-content-center" type="submit"><i class="bi bi-send-fill"></i> Send Message</button>
+                </div>
               </div>
-              <div class="col-12 col-md-6">
-                <label class="form-label">Last name</label>
-                <input type="text" class="form-control bg-transparent text-slate-100 border-secondary" name="lastName" required />
-              </div>
-              <div class="col-12">
-                <label class="form-label">Email</label>
-                <input type="email" class="form-control bg-transparent text-slate-100 border-secondary" name="email" required />
-              </div>
-              <div class="col-12">
-                <label class="form-label">Message</label>
-                <textarea class="form-control bg-transparent text-slate-100 border-secondary" name="message" rows="4" required></textarea>
-              </div>
-              <div class="col-12 d-flex align-items-center gap-2">
-                <input class="form-check-input" type="checkbox" id="consent" required />
-                <label for="consent" class="small text-slate-300">I agree to be contacted about programs and opportunities.</label>
-              </div>
-              <div class="col-12">
-                <button class="btn btn-brand w-100" type="submit">Send Message</button>
-              </div>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =================== FOOTER =================== -->
-  <footer class="pt-5 pb-4 border-top border-opacity-10">
+  <footer class="site-footer">
     <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-12 col-lg-6">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-camera-reels-fill fs-4 text-primary"></i>
-            <div>
-              <div class="fw-semibold">Lens of Change</div>
-              <div class="text-slate-400 small">Film & Storytelling for Social Impact</div>
-            </div>
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="logo-icon" style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));display:grid;place-items:center;font-size:1rem;color:#fff"><i class="bi bi-camera-reels-fill"></i></span>
+            <span class="footer-logo">Lens of Change</span>
+          </div>
+          <p class="small" style="color:var(--muted);max-width:300px;line-height:1.7">Film & digital storytelling for social impact. Amplifying Northern Nigerian narratives, one story at a time.</p>
+          <div class="footer-social mt-3">
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
           </div>
         </div>
-        <div class="col-12 col-lg-6 text-lg-end">
-          <a class="link-muted me-3" href="#about">About</a>
-          <a class="link-muted me-3" href="#programs">Programs</a>
-          <a class="link-muted me-3" href="#gallery">Stories</a>
-          <a class="link-muted me-3" href="#team">Team</a>
-          <a class="link-muted me-3" href="#blog">News</a>
-          <a class="link-muted" href="#contact">Contact</a>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold text-white mb-3">Platform</h6>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#stories">Stories</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#events">Events</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold text-white mb-3">Get Involved</h6>
+          <ul class="footer-links">
+            <li><a href="#apply">Apply</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#contact">Partner</a></li>
+            <li><a href="#blog">News</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <h6 class="fw-bold text-white mb-3">Contact</h6>
+          <ul class="footer-links">
+            <li><a href="mailto:abubakarmuktar482@gmail.com"><i class="bi bi-envelope me-2"></i>abubakarmuktar482@gmail.com</a></li>
+            <li><a href="tel:+2349138266715"><i class="bi bi-telephone me-2"></i>+234 913 826 6715</a></li>
+            <li><a href="#"><i class="bi bi-geo-alt me-2"></i>Katsina, Kano, Kaduna, Nigeria</a></li>
+          </ul>
         </div>
       </div>
-      <div class="text-center text-slate-500 small mt-3">© <span id="year"></span> Lens of Change. All rights reserved.</div>
+      <div class="text-center mt-5 pt-4" style="border-top:1px solid rgba(255,255,255,0.04)">
+        <p class="small mb-0" style="color:#475569">&copy; <span id="year"></span> Lens of Change. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 
   <!-- =================== MODALS =================== -->
-  <!-- Trailer Modal -->
   <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content bg-slate-900 border border-opacity-10">
-        <div class="modal-header border-0">
-          <h5 class="modal-title">Lens of Change — Trailer</h5>
+      <div class="modal-content border-0" style="background:#0f172a;border-radius:20px;overflow:hidden">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title text-white">Lens of Change &mdash; Trailer</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
@@ -886,12 +1464,11 @@
     </div>
   </div>
 
-  <!-- Story Watch Modal -->
   <div class="modal fade" id="storyModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content bg-slate-900 border border-opacity-10">
-        <div class="modal-header border-0">
-          <h5 class="modal-title" id="storyTitle">Story</h5>
+      <div class="modal-content border-0" style="background:#0f172a;border-radius:20px;overflow:hidden">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title text-white" id="storyTitle">Story</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
@@ -903,42 +1480,66 @@
     </div>
   </div>
 
-  <!-- Toast Area -->
   <div id="toastArea"></div>
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-  <!-- App JS -->
   <script>
-    // ===== Utilities =====
-    const $ = (sel, ctx=document) => ctx.querySelector(sel);
-    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+    const $ = (s, c=document) => c.querySelector(s);
+    const $$ = (s, c=document) => Array.from(c.querySelectorAll(s));
 
-    // Current year in footer
+    // Year
     $('#year').textContent = new Date().getFullYear();
 
-    // ===== Counters on view =====
+    // Navbar scroll
+    const nav = $('#navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    const navToggle = $('#navToggle');
+    const navMenu = $('#navMenu');
+    navToggle?.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      const icon = navToggle.querySelector('i');
+      icon.className = navMenu.classList.contains('open') ? 'bi bi-x-lg' : 'bi bi-list';
+    });
+    $$('#navMenu a').forEach(a => a.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      navToggle.querySelector('i').className = 'bi bi-list';
+    }));
+
+    // Scroll reveal
+    const revealEls = $$('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+    const revealIO = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealIO.observe(el));
+
+    // Counters
     const counters = $$('[data-counter]');
-    const io = new IntersectionObserver(entries => {
+    const counterIO = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target; const target = +el.getAttribute('data-counter');
-          const duration = 1600; // ms
-          const start = performance.now();
-          const step = now => {
-            const p = Math.min(1, (now - start)/duration);
-            el.textContent = Math.floor(p * target).toLocaleString();
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          io.unobserve(el);
-        }
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.counter;
+        const duration = 1800;
+        const start = performance.now();
+        const step = now => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString();
+        };
+        requestAnimationFrame(step);
+        counterIO.unobserve(el);
       });
     }, { threshold: 0.3 });
-    counters.forEach(c => io.observe(c));
+    counters.forEach(c => counterIO.observe(c));
 
-    // ===== Gallery filter =====
+    // Gallery filter
     const filterBtns = $$('.filter-btn');
     const items = $$('#storyGrid .story-item');
     filterBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -946,100 +1547,99 @@
       btn.classList.add('active');
       const f = btn.dataset.filter;
       items.forEach(card => {
-        const show = (f === 'all' || card.dataset.cat === f);
+        const show = f === 'all' || card.dataset.cat === f;
         card.style.display = show ? '' : 'none';
+        if (show) { card.style.opacity = '0'; card.style.transform = 'translateY(20px)';
+          requestAnimationFrame(() => { card.style.transition = 'opacity 0.4s, transform 0.4s'; card.style.opacity = '1'; card.style.transform = 'translateY(0)'; });
+        }
       });
     }));
 
-    // ===== Load more (demo) =====
-    const loadMoreBtn = $('#loadMore');
+    // Load more
     let loadedExtra = false;
-    loadMoreBtn?.addEventListener('click', () => {
+    $('#loadMore')?.addEventListener('click', () => {
       if (loadedExtra) return;
+      const cats = ['heritage','youth','women','climate','youth','heritage'];
+      const titles = ['Voices Unseen','Beyond the Dunes','Her Own Light','Seeds of Change','The Weight of Water','Footprints'];
+      const descs = ['Hidden stories from Nigeria\'s creative underground.','Life and hope at the edge of the Sahara.','Women redefining their futures through film.','Farmers pioneering climate-smart agriculture.','Drought and resilience in the rural heartland.','Cultural identity in a changing world.'];
       const frag = document.createDocumentFragment();
-      for (let i=0;i<6;i++) {
+      for (let i = 0; i < 6; i++) {
         const wrap = document.createElement('div');
         wrap.className = 'col-12 col-md-6 col-lg-4 story-item';
-        wrap.setAttribute('data-cat', ['women','youth','climate','heritage'][i%4]);
-        wrap.innerHTML = `
-          <div class="card card-custom rounded-4 h-100 overflow-hidden">
-            <img src="https://source.unsplash.com/800x600/?story,africa,${i}" alt="Story still ${i+1}" class="w-100" />
-            <div class="p-4">
-              <h5 class="fw-semibold clamp-2">New Story ${i+1}</h5>
-              <p class="text-slate-300 small">A fresh perspective from our fellows network.</p>
-              <div class="d-flex gap-2 mt-auto">
-                <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="New Story ${i+1}" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button>
-                <a href="#" class="btn btn-sm btn-outline-light border-opacity-25">Synopsis</a>
-              </div>
-            </div>
-          </div>`;
+        wrap.dataset.cat = cats[i];
+        wrap.style.opacity = '0'; wrap.style.transform = 'translateY(20px)';
+        wrap.innerHTML = `<div class="card-modern h-100"><img src="https://source.unsplash.com/800x500/?story,nigeria,${i}" alt="${titles[i]}" /><div class="card-body"><h5>${titles[i]}</h5><p>${descs[i]}</p><div class="d-flex gap-2"><button class="btn-sm-brand" data-bs-toggle="modal" data-bs-target="#storyModal" data-title="${titles[i]}" data-video="https://www.youtube.com/embed/ysz5S6PUM-U">Watch</button><a href="#" class="btn-sm-ghost">Synopsis</a></div></div></div>`;
         frag.appendChild(wrap);
       }
       $('#storyGrid').appendChild(frag);
+      requestAnimationFrame(() => {
+        $$('#storyGrid .story-item').forEach((el, i) => {
+          if (el.style.opacity === '0') {
+            setTimeout(() => { el.style.transition = 'opacity 0.5s, transform 0.5s'; el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, i * 80);
+          }
+        });
+      });
       loadedExtra = true;
-      // Show toast
       showToast('Loaded 6 more stories');
     });
 
-    // ===== Modal video handling (Trailer) =====
+    // Trailer modal
     const trailerModal = document.getElementById('videoModal');
     const trailerFrame = document.getElementById('trailerFrame');
-    trailerModal?.addEventListener('show.bs.modal', () => {
-      trailerFrame.src = 'https://www.youtube.com/embed/ysz5S6PUM-U?autoplay=1&rel=0';
-    });
+    trailerModal?.addEventListener('show.bs.modal', () => { trailerFrame.src = 'https://www.youtube.com/embed/ysz5S6PUM-U?autoplay=1&rel=0'; });
     trailerModal?.addEventListener('hidden.bs.modal', () => { trailerFrame.src = ''; });
 
-    // ===== Story modal handling =====
+    // Story modal
     const storyModal = document.getElementById('storyModal');
     const storyFrame = document.getElementById('storyFrame');
     const storyTitle = document.getElementById('storyTitle');
     storyModal?.addEventListener('show.bs.modal', evt => {
-      const trigger = evt.relatedTarget;
-      if (!trigger) return;
-      const video = trigger.getAttribute('data-video');
-      const title = trigger.getAttribute('data-title');
-      storyFrame.src = video + '?autoplay=1&rel=0';
-      storyTitle.textContent = title || 'Story';
+      const t = evt.relatedTarget; if (!t) return;
+      storyFrame.src = (t.dataset.video || '') + '?autoplay=1&rel=0';
+      storyTitle.textContent = t.dataset.title || 'Story';
     });
-    storyModal?.addEventListener('hidden.bs.modal', () => { storyFrame.src=''; });
+    storyModal?.addEventListener('hidden.bs.modal', () => { storyFrame.src = ''; });
 
-    // ===== Contact form (demo only) =====
-    const contactForm = document.getElementById('contactForm');
-    contactForm?.addEventListener('submit', e => {
+    // Contact form
+    $('#contactForm')?.addEventListener('submit', e => {
       e.preventDefault();
-      const formData = new FormData(contactForm);
-      const payload = Object.fromEntries(formData.entries());
-      // Persist locally
-      localStorage.setItem('loc-contact', JSON.stringify(payload));
-      contactForm.reset();
+      const fd = new FormData(e.target);
+      localStorage.setItem('loc-contact', JSON.stringify(Object.fromEntries(fd.entries())));
+      e.target.reset();
       showToast('Thanks! Your message has been received.');
     });
 
-    // ===== Newsletter form (demo) =====
-    const newsletterForm = document.getElementById('newsletterForm');
-    newsletterForm?.addEventListener('submit', e => {
+    // Newsletter
+    $('#newsletterForm')?.addEventListener('submit', e => {
       e.preventDefault();
-      const email = newsletterForm.querySelector('input[type="email"]').value;
+      const email = e.target.querySelector('input[type="email"]').value;
       localStorage.setItem('loc-newsletter', email);
-      newsletterForm.reset();
+      e.target.reset();
       showToast('Subscribed! You\'ll hear from us soon.');
     });
 
-    // ===== Toast helper =====
+    // Toast
     function showToast(message) {
-      const id = 't' + Math.random().toString(36).slice(2);
       const el = document.createElement('div');
       el.className = 'toast align-items-center text-bg-dark border-0 show';
-      el.setAttribute('role','alert'); el.setAttribute('aria-live','assertive'); el.setAttribute('aria-atomic','true');
-      el.id = id;
-      el.innerHTML = `
-        <div class="d-flex">
-          <div class="toast-body">${message}</div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>`;
+      el.setAttribute('role', 'alert');
+      el.style.borderRadius = '14px';
+      el.innerHTML = `<div class="d-flex"><div class="toast-body"><i class="bi bi-check-circle-fill text-success me-2"></i>${message}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
       document.getElementById('toastArea').appendChild(el);
       setTimeout(() => el.remove(), 3500);
     }
+
+    // Active nav link on scroll
+    const sections = $$('section[id], header[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.id;
+      });
+      $$('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
   </script>
 </body>
 </html>
