@@ -238,11 +238,61 @@
       padding: 28px; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
     }
     .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(14,23,38,0.06); border-color: rgba(31,163,107,0.25); }
-    .icon-box { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 1.25rem; }
-    .icon-box-emerald { background: rgba(31,163,107,0.1); color: var(--emerald); }
-    .icon-box-green { background: #dcfce7; color: #16a34a; }
-    .icon-box-amber { background: #fef3c7; color: #d97706; }
-    .icon-box-cyan { background: #cffafe; color: #0891b2; }
+    .icon-box { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.3rem; transition: transform 0.3s, box-shadow 0.3s; }
+    .feature-card:hover .icon-box { transform: scale(1.1); }
+    .icon-box-emerald { background: linear-gradient(135deg, rgba(31,163,107,0.15), rgba(31,163,107,0.06)); color: var(--emerald); box-shadow: 0 4px 12px rgba(31,163,107,0.1); }
+    .icon-box-green { background: linear-gradient(135deg, #dcfce7, #f0fdf4); color: #16a34a; box-shadow: 0 4px 12px rgba(22,163,74,0.1); }
+    .icon-box-amber { background: linear-gradient(135deg, #fef3c7, #fffbeb); color: #d97706; box-shadow: 0 4px 12px rgba(217,119,6,0.1); }
+    .icon-box-cyan { background: linear-gradient(135deg, #cffafe, #ecfeff); color: #0891b2; box-shadow: 0 4px 12px rgba(8,145,178,0.1); }
+
+    /* ── How It Works ── */
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
+    .process-step { text-align: center; position: relative; }
+    .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--emerald); display: grid; place-items: center; margin: 0 auto 18px; font-weight: 800; font-size: 1.15rem; color: #fff; box-shadow: 0 6px 20px rgba(31,163,107,0.25); position: relative; z-index: 2; }
+    .step-connector { position: absolute; top: 28px; left: calc(50% + 36px); right: calc(-50% + 36px); height: 2px; background: linear-gradient(90deg, var(--emerald), #d1d5db); z-index: 1; }
+    .step-title { font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
+    .step-desc { color: var(--muted); font-size: 0.86rem; line-height: 1.6; max-width: 220px; margin: 0 auto; }
+
+    /* ── Testimonials ── */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card { background: var(--white); border: 1px solid #e8ecf2; border-radius: 20px; padding: 32px; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(14,23,38,0.06); }
+    .testimonial-quote { position: absolute; top: 16px; right: 24px; font-size: 3rem; color: rgba(31,163,107,0.1); font-family: Georgia, serif; line-height: 1; }
+    .testimonial-text { font-size: 0.95rem; line-height: 1.8; color: var(--muted); font-style: italic; margin-bottom: 24px; position: relative; z-index: 1; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .testimonial-name { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+    .testimonial-role { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── Impact Numbers ── */
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .impact-metric { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-bottom: 1px solid #f1f5f9; }
+    .impact-metric:last-child { border-bottom: none; }
+    .impact-num { font-size: 2rem; font-weight: 800; color: var(--emerald); line-height: 1; min-width: 80px; }
+    .impact-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .impact-desc strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+    /* ── Partners ── */
+    .partners-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; align-items: center; }
+    .partner-logo { height: 40px; opacity: 0.35; filter: grayscale(1); transition: opacity 0.3s, filter 0.3s; }
+    .partner-logo:hover { opacity: 0.8; filter: grayscale(0); }
+    .partner-placeholder { padding: 14px 28px; border: 1.5px dashed #d1d5db; border-radius: 12px; color: var(--muted); font-size: 0.85rem; font-weight: 500; transition: border-color 0.3s, color 0.3s; }
+    .partner-placeholder:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    /* ── CTA Banner ── */
+    .cta-banner { background: var(--ink); padding: 80px 0; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgba(31,163,107,0.15), transparent 50%), radial-gradient(circle at 80% 50%, rgba(21,122,80,0.1), transparent 50%); }
+    .cta-inner { position: relative; z-index: 1; text-align: center; max-width: 640px; margin: 0 auto; }
+    .cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .cta-banner p { color: rgba(255,255,255,0.6); font-size: 1.05rem; line-height: 1.7; margin-bottom: 32px; }
+    .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Events Preview ── */
+    .event-preview { display: flex; gap: 20px; align-items: flex-start; background: var(--white); border: 1px solid #e8ecf2; border-radius: 14px; padding: 20px; transition: border-color 0.3s, transform 0.2s; }
+    .event-preview:hover { border-color: rgba(31,163,107,0.3); transform: translateX(4px); }
+    .event-date { text-align: center; flex-shrink: 0; background: var(--emerald); border-radius: 12px; padding: 10px 16px; min-width: 64px; }
+    .event-date .month { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.8); }
+    .event-date .day { font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1; }
 
     .card-modern { background: var(--white); border: 1px solid #e8ecf2; border-radius: 16px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
     .card-modern:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(14,23,38,0.08); border-color: rgba(31,163,107,0.3); }
@@ -302,6 +352,11 @@
       .features-grid { grid-template-columns: repeat(2, 1fr) !important; }
       .highlights-grid { grid-template-columns: 1fr !important; }
       .stories-grid { grid-template-columns: 1fr !important; }
+      .testimonial-grid { grid-template-columns: 1fr !important; }
+      .impact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+      .process-steps { grid-template-columns: repeat(2, 1fr) !important; }
+      .step-connector { display: none; }
+      .events-preview-grid { grid-template-columns: 1fr !important; }
       .footer-grid { grid-template-columns: 1fr 1fr !important; }
     }
     @media (max-width: 575px) {
@@ -420,6 +475,42 @@
     </div>
   </section>
 
+  <!-- ── How It Works ── -->
+  <section class="section section-cloud">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:56px">
+        <div class="section-label reveal" style="justify-content:center"><span class="bar"></span> How It Works</div>
+        <h2 class="section-title reveal">From Idea to <span class="accent">Impact</span></h2>
+        <p class="section-sub reveal" style="margin:14px auto 0">A clear path from application to community screening — we support you at every step.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal stagger-1">
+          <div class="step-num">1</div>
+          <div class="step-connector"></div>
+          <div class="step-title">Apply</div>
+          <div class="step-desc">Submit your application online. We welcome aspiring and emerging filmmakers from across Northwest Nigeria.</div>
+        </div>
+        <div class="process-step reveal stagger-2">
+          <div class="step-num">2</div>
+          <div class="step-connector"></div>
+          <div class="step-title">Learn</div>
+          <div class="step-desc">Join a 4-week hybrid bootcamp covering scriptwriting, cinematography, editing, and sound with mentors.</div>
+        </div>
+        <div class="process-step reveal stagger-3">
+          <div class="step-num">3</div>
+          <div class="step-connector"></div>
+          <div class="step-title">Create</div>
+          <div class="step-desc">Receive micro-grants and mentorship to produce your short film or documentary on social themes.</div>
+        </div>
+        <div class="process-step reveal stagger-4">
+          <div class="step-num">4</div>
+          <div class="step-title">Screen</div>
+          <div class="step-desc">Your film tours communities via our mobile cinema caravan with post-screening dialogues.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Highlights ── -->
   <div class="highlight-strip">
     <div class="section-inner">
@@ -447,6 +538,140 @@
     </div>
   </section>
 
+  <!-- ── Our Impact ── -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="impact-grid">
+        <div>
+          <div class="section-label reveal"><span class="bar"></span> Our Impact</div>
+          <h2 class="section-title reveal" style="margin-bottom:16px">Measurable <span class="accent">Change</span></h2>
+          <p class="section-sub reveal" style="margin-bottom:36px">We track every film, every training, and every screening — because real impact is accountable.</p>
+          <div>
+            <div class="impact-metric reveal stagger-1">
+              <div class="impact-num">93%</div>
+              <div class="impact-desc"><strong>Alumni Employment</strong>Graduates working in film, media, or creative industries within 12 months.</div>
+            </div>
+            <div class="impact-metric reveal stagger-2">
+              <div class="impact-num">85%</div>
+              <div class="impact-desc"><strong>Audience Shift</strong>Viewers reporting changed perspectives on social issues after screenings.</div>
+            </div>
+            <div class="impact-metric reveal stagger-3">
+              <div class="impact-num">40%</div>
+              <div class="impact-desc"><strong>Women Participation</strong>Female filmmakers in each cohort — and growing each year.</div>
+            </div>
+            <div class="impact-metric reveal stagger-4">
+              <div class="impact-num">3x</div>
+              <div class="impact-desc"><strong>Community Reach</strong>Each film screened in at least 3 communities across different states.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="border-radius:20px;overflow:hidden;border:1px solid #e8ecf2">
+          <img src="./assets/1.png" alt="Community screening event" style="width:100%;aspect-ratio:4/5;object-fit:cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ── -->
+  <section class="section section-cloud">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:48px">
+        <div class="section-label reveal" style="justify-content:center"><span class="bar"></span> Voices</div>
+        <h2 class="section-title reveal">What People <span class="accent">Say</span></h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal stagger-1">
+          <div class="testimonial-quote">&ldquo;</div>
+          <p class="testimonial-text">Lens of Change gave me the skills and confidence to tell stories from my community. My first short film screened in three states — something I never imagined possible.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">FA</div>
+            <div><div class="testimonial-name">Fatima A.</div><div class="testimonial-role">Cohort 2 Fellow, Katsina</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal stagger-2">
+          <div class="testimonial-quote">&ldquo;</div>
+          <p class="testimonial-text">The bootcamp was intense but transformative. I learned cinematography, editing, and how to structure a compelling narrative — all in four weeks.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">IY</div>
+            <div><div class="testimonial-name">Ibrahim Y.</div><div class="testimonial-role">Filmmaker, Kano</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal stagger-3">
+          <div class="testimonial-quote">&ldquo;</div>
+          <p class="testimonial-text">What sets this programme apart is the community screenings. Watching people engage with films made by their neighbours creates real dialogue and change.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">HM</div>
+            <div><div class="testimonial-name">Hauwa M.</div><div class="testimonial-role">Community Leader, Kaduna</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Upcoming Events ── -->
+  <section class="section">
+    <div class="section-inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px">
+        <div>
+          <div class="section-label reveal"><span class="bar"></span> Events</div>
+          <h2 class="section-title reveal">What's <span class="accent">Coming Up</span></h2>
+        </div>
+        <a href="./events.html" class="btn-ghost reveal">All Events <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px" class="events-preview-grid">
+        <div class="event-preview reveal stagger-1">
+          <div class="event-date"><div class="month">Jan</div><div class="day">15</div></div>
+          <div>
+            <h5 style="font-weight:700;color:var(--ink);font-size:0.95rem;margin-bottom:4px">Cohort 5 Application Opens</h5>
+            <p style="color:var(--muted);font-size:0.84rem;margin:0"><i class="bi bi-geo-alt" style="margin-right:4px"></i> Online &mdash; Northwest Nigeria</p>
+          </div>
+        </div>
+        <div class="event-preview reveal stagger-2">
+          <div class="event-date"><div class="month">Feb</div><div class="day">08</div></div>
+          <div>
+            <h5 style="font-weight:700;color:var(--ink);font-size:0.95rem;margin-bottom:4px">Storytelling Bootcamp Kickoff</h5>
+            <p style="color:var(--muted);font-size:0.84rem;margin:0"><i class="bi bi-geo-alt" style="margin-right:4px"></i> Katsina Creative Hub</p>
+          </div>
+        </div>
+        <div class="event-preview reveal stagger-3">
+          <div class="event-date"><div class="month">Mar</div><div class="day">22</div></div>
+          <div>
+            <h5 style="font-weight:700;color:var(--ink);font-size:0.95rem;margin-bottom:4px">Community Film Screening Night</h5>
+            <p style="color:var(--muted);font-size:0.84rem;margin:0"><i class="bi bi-geo-alt" style="margin-right:4px"></i> Kano State &mdash; 3 Venues</p>
+          </div>
+        </div>
+        <div class="event-preview reveal stagger-4">
+          <div class="event-date"><div class="month">Apr</div><div class="day">10</div></div>
+          <div>
+            <h5 style="font-weight:700;color:var(--ink);font-size:0.95rem;margin-bottom:4px">Impact Film Festival</h5>
+            <p style="color:var(--muted);font-size:0.84rem;margin:0"><i class="bi bi-geo-alt" style="margin-right:4px"></i> Kaduna Convention Centre</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Partners ── -->
+  <section class="section section-cloud">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:40px">
+        <div class="section-label reveal" style="justify-content:center"><span class="bar"></span> Partners</div>
+        <h2 class="section-title reveal">Supported <span class="accent">By</span></h2>
+        <p class="section-sub reveal" style="margin:14px auto 0">We collaborate with organisations that share our vision for storytelling-driven social change.</p>
+      </div>
+      <div class="partners-grid reveal">
+        <div class="partner-placeholder">Your Organisation</div>
+        <div class="partner-placeholder">NGO Partner</div>
+        <div class="partner-placeholder">Media House</div>
+        <div class="partner-placeholder">Cultural Institution</div>
+        <div class="partner-placeholder">Government Agency</div>
+      </div>
+      <div style="text-align:center;margin-top:32px" class="reveal">
+        <a href="./contact.html" class="btn-ghost">Become a Partner <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Newsletter ── -->
   <section class="section">
     <div class="section-inner">
@@ -458,6 +683,20 @@
           <button type="submit" class="btn-primary-hero" style="padding:12px 24px">Subscribe</button>
         </form>
         <p style="font-size:0.8rem;color:var(--muted);margin-top:14px">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ── -->
+  <section class="cta-banner">
+    <div class="section-inner">
+      <div class="cta-inner reveal">
+        <h2>Ready to Tell Your <span style="color:var(--emerald)">Story</span>?</h2>
+        <p>Whether you're a filmmaker, community leader, educator, or organisation — there's a place for you in the Lens of Change ecosystem.</p>
+        <div class="cta-buttons">
+          <a href="./programs.html" class="btn-apply" style="padding:14px 32px;font-size:0.95rem">Apply to a Program</a>
+          <a href="./contact.html" class="btn-donate" style="padding:13px 32px;font-size:0.95rem;border-color:rgba(255,255,255,0.3);color:#fff">Support Our Work</a>
+        </div>
       </div>
     </div>
   </section>
