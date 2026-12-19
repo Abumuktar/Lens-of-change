@@ -47,14 +47,14 @@ img { max-width: 100%; }
 }
 .header-inner {
   max-width: 1240px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 32px;
+  display: flex !important; align-items: center; justify-content: space-between;
+  flex-wrap: nowrap; padding: 14px 32px; gap: 8px;
 }
 .logo-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-.main-nav { display: flex; align-items: center; gap: 4px; }
+.main-nav { display: flex; align-items: center; gap: 2px; flex-shrink: 1; min-width: 0; }
 .main-nav a {
-  color: var(--ink); text-decoration: none; font-size: 0.88rem; font-weight: 500;
-  padding: 8px 14px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 0.84rem; font-weight: 500;
+  padding: 8px 10px; border-radius: 8px; white-space: nowrap;
   position: relative; transition: color 0.2s;
 }
 .main-nav a::after {
@@ -65,7 +65,7 @@ img { max-width: 100%; }
 .main-nav a:hover { color: var(--emerald); }
 .main-nav a:hover::after, .main-nav a.active::after { width: 60%; left: 20%; }
 .main-nav a.active { color: var(--emerald); }
-.header-actions { display: flex; gap: 10px; align-items: center; }
+.header-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .btn-apply {
   background: var(--emerald); color: #fff; border: none;
   padding: 10px 22px; border-radius: 10px; font-family: inherit;
